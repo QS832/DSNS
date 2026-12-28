@@ -1,0 +1,46 @@
+/* Added to DSNS's style.css. See thesis/visualize.py. */
+:root { --a: #338ced; --b: #e76624; }  /* the diamond in the legend */
+#zones { display: grid; gap: 12px; margin-bottom: 14px; }
+#zones fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+#zones legend, #zones .trip { font-size: 13px; color: #b9c0cc; padding: 0; }
+#zones .pick { display: flex; margin-top: 4px; border: 1px solid #4a5363; border-radius: 6px; overflow: hidden; }
+#zones .pick label { flex: 1; position: relative; margin: 0; cursor: pointer; }
+#zones .pick label + label { border-left: 1px solid #4a5363; }
+#zones .pick input { position: absolute; inset: 0; opacity: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; }
+#zones .pick span { display: block; padding: 7px 6px; text-align: center; font-size: 13px; color: #e8ebf0; white-space: nowrap; }
+#zones .pick input:checked + span { background: #e8ebf0; color: #10131a; }
+#zones .pick input:focus-visible + span { outline: 2px solid #ffe14d; outline-offset: -2px; }
+#zones .number { display: flex; align-items: center; font-size: 13px; color: #b9c0cc; }
+#zones .number label { flex: 1; width: 0; margin: 0; line-height: 1.2; padding-right: 8px; font-size: 13px; color: inherit; text-transform: none; letter-spacing: 0; }
+#zones .number button, #zones .number input { width: 30px; height: 30px; margin: 0; padding: 0; font: 14px system-ui, sans-serif; text-align: center;
+  color: #e8ebf0; background: #141824; border: 1px solid #4a5363; border-radius: 0; appearance: textfield; -moz-appearance: textfield; }
+#zones .number input { width: 38px; border-width: 1px 0; } #zones .number input::-webkit-inner-spin-button { display: none; }
+#zones .number button { cursor: pointer; } #zones .number button:disabled { color: #596273; cursor: default; }
+#zones .number label + button { border-radius: 6px 0 0 6px; } #zones .number input + button { border-radius: 0 6px 6px 0; }
+#zones .number :focus-visible, #zone-names button:focus-visible { outline: 2px solid #ffe14d; outline-offset: -2px; }
+#zones .trip select { display: block; width: 100%; margin-top: 4px; padding: 7px 6px; font: inherit; color: #e8ebf0;
+  background: #141824; border: 1px solid #4a5363; border-radius: 6px; }
+/* Not needed here: our simulation has one scale */
+.control-group:has(#preset-select), .control-group:has(#space-scale), .control-group:has(#interplanetary-scale),
+.control-group:has(#step-interval), #start-btn { display: none; }
+#legend { position: fixed; left: 16px; bottom: 16px; z-index: 10; width: 330px; max-width: calc(100vw - 32px); padding: 14px 16px;
+  background: rgba(10, 12, 24, .86); border: 1px solid #333b4a; border-radius: 8px; color: #e8ebf0;
+  font: 13px/1.45 system-ui, sans-serif; display: grid; gap: 6px; }
+#legend > div:not(#results):not(#zone-names) { display: flex; align-items: center; gap: 9px; }
+#legend svg { flex: none; width: 28px; }
+#zone-names { display: flex; flex-wrap: wrap; gap: 2px 4px; margin: 0 -6px; }
+#zone-names button { padding: 1px 6px; font: inherit; font-weight: 600; color: inherit; background: none; border: 1px solid transparent;
+  border-radius: 6px; cursor: pointer; font-variant-numeric: tabular-nums; }
+#zone-names button:hover { border-color: #4a5363; } #zone-names button[aria-pressed="true"] { border-color: #e8ebf0; background: #2a3140; }
+#chosen { position: fixed; left: 16px; top: 64px; z-index: 11; width: 330px; padding: 10px 16px; background: rgba(10, 12, 24, .86);
+  border: 1px solid #333b4a; border-radius: 8px; color: #e8ebf0; font: 13px/1.45 system-ui, sans-serif; }
+#chosen b { font-size: 14px; margin-right: 6px; } #chosen p { margin: 4px 0 0; }
+#chosen table { width: 100%; margin-top: 6px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+#chosen th { text-align: left; font-weight: 400; color: #b9c0cc; } #chosen td, #chosen th { padding: 2px 8px 2px 0; white-space: nowrap; }
+#chosen .broken td { color: #ff8f8f; }
+@media (max-height: 800px) { #legend > div:not(#results):not(#zone-names) { display: none; } }
+#chosen i, #zone-names i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; }
+#results { display: grid; gap: 7px; margin-top: 6px; padding-top: 10px; border-top: 1px solid #333b4a; color: #b9c0cc; }
+#results b { display: block; font-size: 14px; }
+#results .chosen { color: #fff; } #results .chosen b { color: #ffe14d; }
+#results p { margin: 0; }

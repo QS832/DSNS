@@ -25,7 +25,7 @@ async function initPyodide() {
 import micropip
 await micropip.install("PyAstronomy", deps=False)
 await micropip.install("six")
-await micropip.install("quantities")
+await micropip.install("quantities==0.16.4")
 await micropip.install("sgp4")
         `);
         console.log("[Worker] Python dependencies installed successfully");

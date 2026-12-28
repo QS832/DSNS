@@ -1,0 +1,434 @@
+  Command:  python thesis/05_yanev.py attack --no-answer wait detour --seeds 5 --jobs 5 --save --sides grid
+  Code:     commit aefcd7e, Python 3.13.5, numpy 2.5.5, scipy 1.18.1
+  Started:  2026-12-28 17:49:21 +0000
+  Seeds:    0, 1, 2, 3, 4   (orbital start: 44991, 44700, 25758, 84288, 37704 s)
+
+ATTACK: border satellites are down from 200 to 400 s, on top of 15% random failures
+  no updates          the border satellites of t = 0 stay, whatever happens
+  planned updates     every 10 s, replace those without a link into the other segment. This does not look
+                      at failures, but can still happen to replace one that is under attack
+  planned + replaced  also replace those that have been cut off for 5 s
+  The attacker hits the border satellites of the moment the attack begins, not their replacements
+
+  Mean ± 95% confidence interval over 5 seeds. Each seed has its own orbital start, segments, traffic, failures and losses
+  Differences are taken per seed. * = the interval does not contain 0 (only shown from 5 seeds)
+
+  segment, hit: one per border, before the attack   (RTT common: 80 + 105 + 112 + 85 + 80 of 84 + 105 + 113 + 86 + 80 trips)
+                                              lost %   late %   loop %  link err %  unfinished %  fallback %  in 200 ms %  in 500 ms %  in 2000 ms %      RTT ms  RTT common         RTT p97  x ideal       hops    loops  stored %   resent  reroutes     asks       ask ms  ask share %  new borders
+  kmedoids, b=1, no updates, wait            1.4±2.4  1.2±2.6  0.2±0.5     0.0±0.0       0.0±0.0     0.2±0.7     54.3±7.2     92.8±8.1      95.9±4.7  188.4±16.7  188.4±16.7  8098.3±14258.5  1.6±0.2  50.7±10.1  0.3±0.4   4.1±4.7  2.2±0.4   0.0±0.0  0.2±0.6  122.2±180.6      0.1±0.3      0.0±0.0
+  kmedoids, b=1, planned updates, wait       1.4±2.4  1.2±2.6  0.2±0.5     0.0±0.0       0.0±0.0     0.2±0.7     54.3±7.2     92.8±8.1      95.9±4.7  188.4±16.7  188.4±16.7  8098.3±14258.5  1.6±0.2  50.7±10.1  0.3±0.4   4.1±4.7  2.2±0.4   0.0±0.0  0.2±0.6  122.2±180.6      0.1±0.3      0.0±0.0
+  kmedoids, b=1, planned + replaced, wait    1.1±2.6  1.0±2.6  0.2±0.5     0.0±0.0       0.0±0.0     0.2±0.7     54.3±7.2     92.8±8.1      95.9±4.7  188.4±16.7  188.4±16.7  8098.7±14258.0  1.6±0.2  50.7±10.0  0.3±0.4   4.1±4.7  2.2±0.4   0.0±0.0  0.7±1.8  141.7±112.9      0.2±0.3      0.0±0.0
+  kmedoids, b=1, no updates, detour          1.1±2.6  1.0±2.6  0.2±0.5     0.0±0.0       0.0±0.0     0.2±0.7     54.3±7.2     92.8±8.1      95.9±4.7  188.4±16.7  188.4±16.7  8098.7±14258.0  1.6±0.2  50.7±10.0  0.3±0.4   3.9±5.1  2.2±0.4   0.0±0.1  0.0±0.1  122.2±180.6      0.3±0.7      0.0±0.0
+  kmedoids, b=1, planned updates, detour     1.1±2.6  1.0±2.6  0.2±0.5     0.0±0.0       0.0±0.0     0.2±0.7     54.3±7.2     92.8±8.1      95.9±4.7  188.4±16.7  188.4±16.7  8098.7±14258.0  1.6±0.2  50.7±10.0  0.3±0.4   3.9±5.1  2.2±0.4   0.0±0.1  0.0±0.1  122.2±180.6      0.3±0.7      0.0±0.0
+  kmedoids, b=1, planned + replaced, detour  1.1±2.6  1.0±2.6  0.2±0.5     0.0±0.0       0.0±0.0     0.2±0.7     54.3±7.2     92.8±8.1      95.9±4.7  188.4±16.7  188.4±16.7  8098.7±14258.0  1.6±0.2  50.7±10.0  0.3±0.4   3.9±5.1  2.2±0.4   0.0±0.1  0.7±1.8  141.7±112.9      0.3±0.7      0.0±0.0
+  kmedoids, b=2, no updates, wait            0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.0±0.0    66.0±10.0     99.6±0.7     100.0±0.0  161.9±16.3  161.8±18.0      356.6±70.4  1.4±0.1   41.9±7.5  0.3±0.3   0.0±0.0  1.7±0.3   0.0±0.0  0.0±0.0      110.6±?      0.1±0.3      0.0±0.0
+  kmedoids, b=2, planned updates, wait       0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.0±0.0    66.0±10.0     99.6±0.7     100.0±0.0  161.9±16.3  161.8±18.0      356.6±70.4  1.4±0.1   41.9±7.5  0.3±0.3   0.0±0.0  1.7±0.3   0.0±0.0  0.0±0.0      110.6±?      0.1±0.3      0.0±0.0
+  kmedoids, b=2, planned + replaced, wait    0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.0±0.0    66.0±10.0     99.6±0.7     100.0±0.0  161.9±16.3  161.8±18.0      356.6±70.4  1.4±0.1   41.9±7.5  0.3±0.3   0.0±0.0  1.7±0.3   0.0±0.0  0.0±0.0      110.6±?      0.1±0.3      0.0±0.0
+  kmedoids, b=2, no updates, detour          0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.0±0.0    66.0±10.0     99.6±0.7     100.0±0.0  161.9±16.3  161.8±18.0      356.6±70.4  1.4±0.1   41.9±7.5  0.3±0.3   0.0±0.0  1.7±0.3   0.0±0.0  0.0±0.0      110.6±?      0.1±0.3      0.0±0.0
+  kmedoids, b=2, planned updates, detour     0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.0±0.0    66.0±10.0     99.6±0.7     100.0±0.0  161.9±16.3  161.8±18.0      356.6±70.4  1.4±0.1   41.9±7.5  0.3±0.3   0.0±0.0  1.7±0.3   0.0±0.0  0.0±0.0      110.6±?      0.1±0.3      0.0±0.0
+  kmedoids, b=2, planned + replaced, detour  0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.0±0.0    66.0±10.0     99.6±0.7     100.0±0.0  161.9±16.3  161.8±18.0      356.6±70.4  1.4±0.1   41.9±7.5  0.3±0.3   0.0±0.0  1.7±0.3   0.0±0.0  0.0±0.0      110.6±?      0.1±0.3      0.0±0.0
+  stripes, b=1, no updates, wait             0.2±0.6  0.2±0.6  0.0±0.0     0.0±0.0       0.0±0.0     0.4±1.1     73.8±6.0     98.1±5.2      98.4±4.5  167.1±12.5  166.3±12.9   2892.5±7165.3  1.4±0.1   37.4±2.1  0.3±0.4   1.9±5.2  1.5±0.0   0.0±0.0  0.2±0.6   80.4±127.7      0.3±0.3      0.0±0.0
+  stripes, b=1, planned updates, wait        0.2±0.6  0.2±0.6  0.0±0.0     0.0±0.0       0.0±0.0     0.4±1.1     73.8±6.0     98.1±5.2      98.4±4.5  167.1±12.5  166.3±12.9   2892.5±7165.3  1.4±0.1   37.4±2.1  0.3±0.4   1.9±5.2  1.5±0.0   0.0±0.0  0.2±0.6   80.4±127.7      0.3±0.3      0.0±0.0
+  stripes, b=1, planned + replaced, wait     0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.4±1.1     73.8±6.0     98.1±5.2      98.4±4.5  167.4±11.9  166.3±12.9   2856.6±7065.8  1.4±0.1   37.4±2.1  0.3±0.4   1.9±5.2  1.5±0.0   0.0±0.0  0.0±0.1   80.4±127.7      0.3±0.3      0.0±0.0
+  stripes, b=1, no updates, detour           0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.4±1.1     73.8±6.0     98.1±5.2      98.4±4.5  167.4±11.9  166.3±12.9   2856.6±7065.8  1.4±0.1   37.4±2.1  0.3±0.4   1.6±4.5  1.5±0.0   0.0±0.1  0.1±0.1   80.4±127.7      0.5±0.6      0.0±0.0
+  stripes, b=1, planned updates, detour      0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.4±1.1     73.8±6.0     98.1±5.2      98.4±4.5  167.4±11.9  166.3±12.9   2856.6±7065.8  1.4±0.1   37.4±2.1  0.3±0.4   1.6±4.5  1.5±0.0   0.0±0.1  0.1±0.1   80.4±127.7      0.5±0.6      0.0±0.0
+  stripes, b=1, planned + replaced, detour   0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.4±1.1     73.8±6.0     98.1±5.2      98.4±4.5  167.4±11.9  166.3±12.9   2856.6±7065.8  1.4±0.1   37.4±2.1  0.3±0.4   1.6±4.5  1.5±0.0   0.0±0.1  0.1±0.1   80.4±127.7      0.5±0.6      0.0±0.0
+  stripes, b=2, no updates, wait             0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.0±0.0     80.1±3.2    100.0±0.0     100.0±0.0  157.3±12.6  157.2±12.9      295.7±57.2  1.3±0.1   36.0±2.1  0.3±0.3   0.0±0.0  1.4±0.1   0.0±0.0  0.0±0.0    48.1±55.9      0.3±0.4      0.0±0.0
+  stripes, b=2, planned updates, wait        0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.0±0.0     80.1±3.2    100.0±0.0     100.0±0.0  157.3±12.6  157.2±12.9      295.7±57.2  1.3±0.1   36.0±2.1  0.3±0.3   0.0±0.0  1.4±0.1   0.0±0.0  0.0±0.0    48.1±55.9      0.3±0.4      0.0±0.0
+  stripes, b=2, planned + replaced, wait     0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.0±0.0     80.1±3.2    100.0±0.0     100.0±0.0  157.3±12.6  157.2±12.9      295.7±57.2  1.3±0.1   36.0±2.1  0.3±0.3   0.0±0.0  1.4±0.1   0.0±0.0  0.0±0.0    48.1±55.9      0.3±0.4      0.0±0.0
+  stripes, b=2, no updates, detour           0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.0±0.0     80.1±3.2    100.0±0.0     100.0±0.0  157.3±12.6  157.2±12.9      295.7±57.2  1.3±0.1   36.0±2.1  0.3±0.3   0.0±0.0  1.4±0.1   0.0±0.0  0.0±0.0    48.1±55.9      0.3±0.4      0.0±0.0
+  stripes, b=2, planned updates, detour      0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.0±0.0     80.1±3.2    100.0±0.0     100.0±0.0  157.3±12.6  157.2±12.9      295.7±57.2  1.3±0.1   36.0±2.1  0.3±0.3   0.0±0.0  1.4±0.1   0.0±0.0  0.0±0.0    48.1±55.9      0.3±0.4      0.0±0.0
+  stripes, b=2, planned + replaced, detour   0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.0±0.0     80.1±3.2    100.0±0.0     100.0±0.0  157.3±12.6  157.2±12.9      295.7±57.2  1.3±0.1   36.0±2.1  0.3±0.3   0.0±0.0  1.4±0.1   0.0±0.0  0.0±0.0    48.1±55.9      0.3±0.4      0.0±0.0
+
+  Differences: segment, hit: one per border, before the attack
+                                                                                                lost %  in 500 ms %   RTT common
+  kmedoids, b=1, planned updates, wait  minus  kmedoids, b=1, no updates, wait                 0.0±0.0      0.0±0.0      0.0±0.0
+  kmedoids, b=1, planned + replaced, wait  minus  kmedoids, b=1, no updates, wait             -0.2±0.6      0.0±0.0      0.0±0.0
+  kmedoids, b=1, planned updates, detour  minus  kmedoids, b=1, no updates, detour             0.0±0.0      0.0±0.0      0.0±0.0
+  kmedoids, b=1, planned + replaced, detour  minus  kmedoids, b=1, no updates, detour          0.0±0.0      0.0±0.0      0.0±0.0
+  kmedoids, b=2, planned updates, wait  minus  kmedoids, b=2, no updates, wait                 0.0±0.0      0.0±0.0      0.0±0.0
+  kmedoids, b=2, planned + replaced, wait  minus  kmedoids, b=2, no updates, wait              0.0±0.0      0.0±0.0      0.0±0.0
+  kmedoids, b=2, planned updates, detour  minus  kmedoids, b=2, no updates, detour             0.0±0.0      0.0±0.0      0.0±0.0
+  kmedoids, b=2, planned + replaced, detour  minus  kmedoids, b=2, no updates, detour          0.0±0.0      0.0±0.0      0.0±0.0
+  stripes, b=1, planned updates, wait  minus  stripes, b=1, no updates, wait                   0.0±0.0      0.0±0.0      0.0±0.0
+  stripes, b=1, planned + replaced, wait  minus  stripes, b=1, no updates, wait               -0.2±0.6      0.0±0.0      0.0±0.0
+  stripes, b=1, planned updates, detour  minus  stripes, b=1, no updates, detour               0.0±0.0      0.0±0.0      0.0±0.0
+  stripes, b=1, planned + replaced, detour  minus  stripes, b=1, no updates, detour            0.0±0.0      0.0±0.0      0.0±0.0
+  stripes, b=2, planned updates, wait  minus  stripes, b=2, no updates, wait                   0.0±0.0      0.0±0.0      0.0±0.0
+  stripes, b=2, planned + replaced, wait  minus  stripes, b=2, no updates, wait                0.0±0.0      0.0±0.0      0.0±0.0
+  stripes, b=2, planned updates, detour  minus  stripes, b=2, no updates, detour               0.0±0.0      0.0±0.0      0.0±0.0
+  stripes, b=2, planned + replaced, detour  minus  stripes, b=2, no updates, detour            0.0±0.0      0.0±0.0      0.0±0.0
+  stripes, b=1, no updates, wait  minus  kmedoids, b=1, no updates, wait                      -1.1±2.6     5.3±11.7  -22.1±18.9*
+  stripes, b=1, planned updates, wait  minus  kmedoids, b=1, planned updates, wait            -1.1±2.6     5.3±11.7  -22.1±18.9*
+  stripes, b=1, planned + replaced, wait  minus  kmedoids, b=1, planned + replaced, wait      -1.1±2.6     5.3±11.7  -22.1±18.9*
+  stripes, b=1, no updates, detour  minus  kmedoids, b=1, no updates, detour                  -1.1±2.6     5.3±11.7  -22.1±18.9*
+  stripes, b=1, planned updates, detour  minus  kmedoids, b=1, planned updates, detour        -1.1±2.6     5.3±11.7  -22.1±18.9*
+  stripes, b=1, planned + replaced, detour  minus  kmedoids, b=1, planned + replaced, detour  -1.1±2.6     5.3±11.7  -22.1±18.9*
+  stripes, b=2, no updates, wait  minus  kmedoids, b=2, no updates, wait                       0.0±0.0      0.4±0.7    -4.6±23.6
+  stripes, b=2, planned updates, wait  minus  kmedoids, b=2, planned updates, wait             0.0±0.0      0.4±0.7    -4.6±23.6
+  stripes, b=2, planned + replaced, wait  minus  kmedoids, b=2, planned + replaced, wait       0.0±0.0      0.4±0.7    -4.6±23.6
+  stripes, b=2, no updates, detour  minus  kmedoids, b=2, no updates, detour                   0.0±0.0      0.4±0.7    -4.6±23.6
+  stripes, b=2, planned updates, detour  minus  kmedoids, b=2, planned updates, detour         0.0±0.0      0.4±0.7    -4.6±23.6
+  stripes, b=2, planned + replaced, detour  minus  kmedoids, b=2, planned + replaced, detour   0.0±0.0      0.4±0.7    -4.6±23.6
+  kmedoids, b=1, no updates, detour  minus  kmedoids, b=1, no updates, wait                   -0.2±0.6      0.0±0.0      0.0±0.0
+  kmedoids, b=1, planned updates, detour  minus  kmedoids, b=1, planned updates, wait         -0.2±0.6      0.0±0.0      0.0±0.0
+  kmedoids, b=1, planned + replaced, detour  minus  kmedoids, b=1, planned + replaced, wait    0.0±0.0      0.0±0.0      0.0±0.0
+  kmedoids, b=2, no updates, detour  minus  kmedoids, b=2, no updates, wait                    0.0±0.0      0.0±0.0      0.0±0.0
+  kmedoids, b=2, planned updates, detour  minus  kmedoids, b=2, planned updates, wait          0.0±0.0      0.0±0.0      0.0±0.0
+  kmedoids, b=2, planned + replaced, detour  minus  kmedoids, b=2, planned + replaced, wait    0.0±0.0      0.0±0.0      0.0±0.0
+  stripes, b=1, no updates, detour  minus  stripes, b=1, no updates, wait                     -0.2±0.6      0.0±0.0      0.0±0.0
+  stripes, b=1, planned updates, detour  minus  stripes, b=1, planned updates, wait           -0.2±0.6      0.0±0.0      0.0±0.0
+  stripes, b=1, planned + replaced, detour  minus  stripes, b=1, planned + replaced, wait      0.0±0.0      0.0±0.0      0.0±0.0
+  stripes, b=2, no updates, detour  minus  stripes, b=2, no updates, wait                      0.0±0.0      0.0±0.0      0.0±0.0
+  stripes, b=2, planned updates, detour  minus  stripes, b=2, planned updates, wait            0.0±0.0      0.0±0.0      0.0±0.0
+  stripes, b=2, planned + replaced, detour  minus  stripes, b=2, planned + replaced, wait      0.0±0.0      0.0±0.0      0.0±0.0
+
+  segment, hit: one per border, during the attack   (RTT common: 22 + 16 + 24 + 34 + 21 of 95 + 97 + 92 + 113 + 96 trips)
+                                               lost %    late %    loop %  link err %  unfinished %  fallback %  in 200 ms %  in 500 ms %  in 2000 ms %          RTT ms       RTT common          RTT p97      x ideal       hops    loops  stored %   resent  reroutes      asks        ask ms  ask share %  new borders
+  kmedoids, b=1, no updates, wait            57.8±3.4  57.8±3.4   0.0±0.0     0.0±0.0       0.0±0.0     0.4±1.0      8.7±2.8      9.3±2.9       9.8±3.4  24264.2±3808.9   18080.8±7952.0  67036.3±18041.9   221.4±77.5  41.8±13.4  0.2±0.3  90.7±2.9  1.0±0.3   0.2±0.0  66.0±2.3     200.0±0.0     22.3±1.7      0.0±0.0
+  kmedoids, b=1, planned updates, wait       57.8±3.4  57.8±3.4   0.0±0.0     0.0±0.0       0.0±0.0     0.4±1.0      8.7±2.8      9.3±2.9       9.8±3.4  24264.2±3808.9   18080.8±7952.0  67036.3±18041.9   221.4±77.5  41.8±13.4  0.2±0.3  90.7±2.9  1.0±0.3   0.2±0.0  66.0±2.3     200.0±0.0     22.3±1.7      0.0±0.0
+  kmedoids, b=1, planned + replaced, wait     0.0±0.0   0.0±0.0   0.0±0.0     0.0±0.0       0.0±0.0     0.8±2.3     48.5±8.5     93.7±9.3      96.7±6.1      210.4±38.0       143.6±30.0  10349.7±25779.8      1.8±0.3  52.7±14.0  0.1±0.2   4.2±6.1  2.2±0.7   0.0±0.0   0.2±0.3    171.9±48.4      0.9±0.6      3.0±0.0
+  kmedoids, b=1, no updates, detour          25.5±7.1   0.0±0.0  25.5±7.1     0.0±0.0       0.0±0.0     0.4±1.0      8.7±2.8      9.3±2.9      38.6±7.7    1828.2±382.6     1494.6±323.7    7375.2±1034.0     18.6±1.5   38.6±2.3  6.9±1.7   0.0±0.0  1.6±0.3  10.2±1.8  20.5±3.5     200.0±0.0     80.3±2.7      0.0±0.0
+  kmedoids, b=1, planned updates, detour     25.5±7.1   0.0±0.0  25.5±7.1     0.0±0.0       0.0±0.0     0.4±1.0      8.7±2.8      9.3±2.9      38.6±7.7    1828.2±382.6     1494.6±323.7    7375.2±1034.0     18.6±1.5   38.6±2.3  6.9±1.7   0.0±0.0  1.6±0.3  10.2±1.8  20.5±3.5     200.0±0.0     80.3±2.7      0.0±0.0
+  kmedoids, b=1, planned + replaced, detour   0.0±0.0   0.0±0.0   0.0±0.0     0.0±0.0       0.0±0.0     0.8±2.3     48.5±8.2     93.7±9.3      97.1±6.2      210.3±34.9       151.7±27.9  10047.9±25953.1      1.8±0.3  52.7±13.8  0.2±0.3   2.5±5.7  2.2±0.6   0.1±0.1   0.3±0.4    186.3±38.1      1.8±0.9      3.0±0.0
+  kmedoids, b=2, no updates, wait             0.2±0.5   0.2±0.5   0.0±0.0     0.0±0.0       0.0±0.0     2.1±3.6     51.9±3.5     93.2±7.6      96.2±5.6      195.1±10.0       151.6±41.6    4762.3±9224.5      1.7±0.2   50.4±6.2  0.2±0.3   4.0±5.7  2.0±0.2   0.0±0.0   0.6±1.0    88.0±241.2      1.2±2.1      0.0±0.0
+  kmedoids, b=2, planned updates, wait        0.2±0.5   0.2±0.5   0.0±0.0     0.0±0.0       0.0±0.0     2.1±3.6     51.9±3.5     93.2±7.6      96.2±5.6      195.1±10.0       151.6±41.6    4762.3±9224.5      1.7±0.2   50.4±6.2  0.2±0.3   4.0±5.7  2.0±0.2   0.0±0.0   0.6±1.0    88.0±241.2      1.2±2.1      0.0±0.0
+  kmedoids, b=2, planned + replaced, wait     0.2±0.6   0.0±0.0   0.2±0.6     0.0±0.0       0.0±0.0     0.8±2.3     64.7±3.9     99.0±1.8      99.0±1.8       165.7±9.9       135.4±33.4       382.0±96.2      1.4±0.1   41.9±2.6  0.3±0.3   1.0±1.8  1.6±0.2   0.0±0.0   0.1±0.3     70.3±57.2      0.3±0.5      3.2±0.6
+  kmedoids, b=2, no updates, detour           0.2±0.5   0.2±0.5   0.0±0.0     0.0±0.0       0.0±0.0     2.1±3.6     51.9±3.5     93.2±7.6      96.2±5.6      195.1±10.0       151.6±41.6    4762.3±9224.5      1.7±0.2   50.4±6.2  0.2±0.3   4.0±5.7  2.0±0.2   0.0±0.0   0.6±1.0    88.0±241.2      1.2±2.1      0.0±0.0
+  kmedoids, b=2, planned updates, detour      0.2±0.5   0.2±0.5   0.0±0.0     0.0±0.0       0.0±0.0     2.1±3.6     51.9±3.5     93.2±7.6      96.2±5.6      195.1±10.0       151.6±41.6    4762.3±9224.5      1.7±0.2   50.4±6.2  0.2±0.3   4.0±5.7  2.0±0.2   0.0±0.0   0.6±1.0    88.0±241.2      1.2±2.1      0.0±0.0
+  kmedoids, b=2, planned + replaced, detour   0.2±0.6   0.0±0.0   0.2±0.6     0.0±0.0       0.0±0.0     0.8±2.3     64.7±3.9     99.0±1.8      99.0±1.8       165.7±9.9       135.4±33.4       382.0±96.2      1.4±0.1   41.9±2.6  0.3±0.3   1.0±1.8  1.6±0.2   0.0±0.0   0.1±0.3     70.3±57.2      0.3±0.5      3.2±0.6
+  stripes, b=1, no updates, wait             60.2±4.0  60.2±4.0   0.0±0.0     0.0±0.0       0.0±0.0     0.0±0.0      5.9±5.1      6.5±4.9       6.8±5.2  26038.7±6425.1  17492.2±12887.0   67011.0±4071.6  238.4±111.8   33.6±3.0  0.1±0.1  93.5±4.9  0.8±0.1   0.2±0.0  70.1±6.7     200.0±0.0     23.9±4.6      0.0±0.0
+  stripes, b=1, planned updates, wait        60.2±4.0  60.2±4.0   0.0±0.0     0.0±0.0       0.0±0.0     0.0±0.0      5.9±5.1      6.5±4.9       6.8±5.2  26038.7±6425.1  17492.2±12887.0   67011.0±4071.6  238.4±111.8   33.6±3.0  0.1±0.1  93.5±4.9  0.8±0.1   0.2±0.0  70.1±6.7     200.0±0.0     23.9±4.6      0.0±0.0
+  stripes, b=1, planned + replaced, wait      0.0±0.0   0.0±0.0   0.0±0.0     0.0±0.0       0.0±0.0     5.2±8.3     63.4±9.5     95.0±3.5      96.1±4.1      175.7±11.5       152.1±36.0  11721.4±27676.4      1.6±0.2   41.3±3.2  0.7±0.3   5.0±3.5  1.7±0.2   0.1±0.1   0.2±0.3    127.6±85.1      1.6±2.0      3.0±0.0
+  stripes, b=1, no updates, detour           21.2±4.9   0.0±0.0  21.2±4.9     0.0±0.0       0.0±0.0     0.0±0.0      6.3±4.9      8.8±4.3      44.1±9.2    1821.4±395.3     1403.4±552.2    7832.4±1931.4     16.6±3.3   35.2±3.4  5.7±1.3   0.0±0.0  1.4±0.3   9.1±1.3  18.2±2.6     200.0±0.0     83.6±6.2      0.0±0.0
+  stripes, b=1, planned updates, detour      21.2±4.9   0.0±0.0  21.2±4.9     0.0±0.0       0.0±0.0     0.0±0.0      6.3±4.9      8.8±4.3      44.1±9.2    1821.4±395.3     1403.4±552.2    7832.4±1931.4     16.6±3.3   35.2±3.4  5.7±1.3   0.0±0.0  1.4±0.3   9.1±1.3  18.2±2.6     200.0±0.0     83.6±6.2      0.0±0.0
+  stripes, b=1, planned + replaced, detour    0.0±0.0   0.0±0.0   0.0±0.0     0.0±0.0       0.0±0.0     5.2±8.3     63.6±9.3     95.2±3.9      96.4±3.8      175.0±10.7       152.1±36.0  11575.8±27772.0      1.6±0.2   41.3±3.1  0.7±0.3   3.3±3.0  1.7±0.2   0.1±0.1   0.3±0.3    154.7±81.1      2.6±2.3      3.0±0.0
+  stripes, b=2, no updates, wait              0.0±0.0   0.0±0.0   0.0±0.0     0.0±0.0       0.0±0.0     0.4±1.2     72.3±5.9     99.6±1.2     100.0±0.0       168.3±7.3       144.0±36.0       289.3±17.7      1.4±0.0   37.5±1.5  0.1±0.1   0.0±0.0  1.5±0.1   0.0±0.0   0.0±0.1  116.2±1065.4      0.6±1.4      0.0±0.0
+  stripes, b=2, planned updates, wait         0.0±0.0   0.0±0.0   0.0±0.0     0.0±0.0       0.0±0.0     0.4±1.2     72.3±5.9     99.6±1.2     100.0±0.0       168.3±7.3       144.0±36.0       289.3±17.7      1.4±0.0   37.5±1.5  0.1±0.1   0.0±0.0  1.5±0.1   0.0±0.0   0.0±0.1  116.2±1065.4      0.6±1.4      0.0±0.0
+  stripes, b=2, planned + replaced, wait      0.2±0.5   0.0±0.0   0.2±0.5     0.0±0.0       0.0±0.0     0.4±1.2     69.6±5.7     99.6±0.7      99.8±0.5      170.6±10.2       143.1±35.2       358.1±51.4      1.4±0.1   42.2±4.6  0.7±0.3   0.0±0.0  1.6±0.2   0.0±0.0   0.0±0.0    33.9±151.0      0.3±0.6      3.2±0.6
+  stripes, b=2, no updates, detour            0.0±0.0   0.0±0.0   0.0±0.0     0.0±0.0       0.0±0.0     0.4±1.2     72.3±5.9     99.6±1.2     100.0±0.0       168.3±7.3       144.0±36.0       289.3±17.7      1.4±0.0   37.5±1.5  0.1±0.1   0.0±0.0  1.5±0.1   0.0±0.0   0.0±0.1  116.2±1065.4      0.6±1.4      0.0±0.0
+  stripes, b=2, planned updates, detour       0.0±0.0   0.0±0.0   0.0±0.0     0.0±0.0       0.0±0.0     0.4±1.2     72.3±5.9     99.6±1.2     100.0±0.0       168.3±7.3       144.0±36.0       289.3±17.7      1.4±0.0   37.5±1.5  0.1±0.1   0.0±0.0  1.5±0.1   0.0±0.0   0.0±0.1  116.2±1065.4      0.6±1.4      0.0±0.0
+  stripes, b=2, planned + replaced, detour    0.2±0.5   0.0±0.0   0.2±0.5     0.0±0.0       0.0±0.0     0.4±1.2     69.6±5.7     99.6±0.7      99.8±0.5      170.6±10.2       143.1±35.2       358.1±51.4      1.4±0.1   42.2±4.6  0.7±0.3   0.0±0.0  1.6±0.2   0.0±0.0   0.0±0.0    33.9±151.0      0.3±0.6      3.2±0.6
+
+  Differences: segment, hit: one per border, during the attack
+                                                                                                  lost %  in 500 ms %         RTT common
+  kmedoids, b=1, planned updates, wait  minus  kmedoids, b=1, no updates, wait                   0.0±0.0      0.0±0.0            0.0±0.0
+  kmedoids, b=1, planned + replaced, wait  minus  kmedoids, b=1, no updates, wait             -57.8±3.4*    84.4±6.8*   -17937.2±7962.2*
+  kmedoids, b=1, planned updates, detour  minus  kmedoids, b=1, no updates, detour               0.0±0.0      0.0±0.0            0.0±0.0
+  kmedoids, b=1, planned + replaced, detour  minus  kmedoids, b=1, no updates, detour         -25.5±7.1*    84.4±6.8*     -1342.9±322.5*
+  kmedoids, b=2, planned updates, wait  minus  kmedoids, b=2, no updates, wait                   0.0±0.0      0.0±0.0            0.0±0.0
+  kmedoids, b=2, planned + replaced, wait  minus  kmedoids, b=2, no updates, wait                0.0±0.8      5.7±7.4        -16.2±15.1*
+  kmedoids, b=2, planned updates, detour  minus  kmedoids, b=2, no updates, detour               0.0±0.0      0.0±0.0            0.0±0.0
+  kmedoids, b=2, planned + replaced, detour  minus  kmedoids, b=2, no updates, detour            0.0±0.8      5.7±7.4        -16.2±15.1*
+  stripes, b=1, planned updates, wait  minus  stripes, b=1, no updates, wait                     0.0±0.0      0.0±0.0            0.0±0.0
+  stripes, b=1, planned + replaced, wait  minus  stripes, b=1, no updates, wait               -60.2±4.0*    88.6±3.7*  -17340.1±12898.7*
+  stripes, b=1, planned updates, detour  minus  stripes, b=1, no updates, detour                 0.0±0.0      0.0±0.0            0.0±0.0
+  stripes, b=1, planned + replaced, detour  minus  stripes, b=1, no updates, detour           -21.2±4.9*    86.5±3.7*     -1251.2±532.9*
+  stripes, b=2, planned updates, wait  minus  stripes, b=2, no updates, wait                     0.0±0.0      0.0±0.0            0.0±0.0
+  stripes, b=2, planned + replaced, wait  minus  stripes, b=2, no updates, wait                  0.2±0.5      0.0±1.6           -0.8±4.9
+  stripes, b=2, planned updates, detour  minus  stripes, b=2, no updates, detour                 0.0±0.0      0.0±0.0            0.0±0.0
+  stripes, b=2, planned + replaced, detour  minus  stripes, b=2, no updates, detour              0.2±0.5      0.0±1.6           -0.8±4.9
+  stripes, b=1, no updates, wait  minus  kmedoids, b=1, no updates, wait                         2.4±3.5     -2.8±4.3     -588.5±10090.8
+  stripes, b=1, planned updates, wait  minus  kmedoids, b=1, planned updates, wait               2.4±3.5     -2.8±4.3     -588.5±10090.8
+  stripes, b=1, planned + replaced, wait  minus  kmedoids, b=1, planned + replaced, wait         0.0±0.0      1.3±8.7           8.6±23.5
+  stripes, b=1, no updates, detour  minus  kmedoids, b=1, no updates, detour                    -4.4±9.6     -0.6±4.4        -91.2±706.0
+  stripes, b=1, planned updates, detour  minus  kmedoids, b=1, planned updates, detour          -4.4±9.6     -0.6±4.4        -91.2±706.0
+  stripes, b=1, planned + replaced, detour  minus  kmedoids, b=1, planned + replaced, detour     0.0±0.0      1.5±8.6           0.4±25.8
+  stripes, b=2, no updates, wait  minus  kmedoids, b=2, no updates, wait                        -0.2±0.5      6.3±8.3          -7.7±29.0
+  stripes, b=2, planned updates, wait  minus  kmedoids, b=2, planned updates, wait              -0.2±0.5      6.3±8.3          -7.7±29.0
+  stripes, b=2, planned + replaced, wait  minus  kmedoids, b=2, planned + replaced, wait        -0.0±0.8      0.7±1.7           7.8±25.0
+  stripes, b=2, no updates, detour  minus  kmedoids, b=2, no updates, detour                    -0.2±0.5      6.3±8.3          -7.7±29.0
+  stripes, b=2, planned updates, detour  minus  kmedoids, b=2, planned updates, detour          -0.2±0.5      6.3±8.3          -7.7±29.0
+  stripes, b=2, planned + replaced, detour  minus  kmedoids, b=2, planned + replaced, detour    -0.0±0.8      0.7±1.7           7.8±25.0
+  kmedoids, b=1, no updates, detour  minus  kmedoids, b=1, no updates, wait                   -32.2±6.5*      0.0±0.0   -16586.2±7659.0*
+  kmedoids, b=1, planned updates, detour  minus  kmedoids, b=1, planned updates, wait         -32.2±6.5*      0.0±0.0   -16586.2±7659.0*
+  kmedoids, b=1, planned + replaced, detour  minus  kmedoids, b=1, planned + replaced, wait      0.0±0.0      0.0±0.0           8.2±14.3
+  kmedoids, b=2, no updates, detour  minus  kmedoids, b=2, no updates, wait                      0.0±0.0      0.0±0.0            0.0±0.0
+  kmedoids, b=2, planned updates, detour  minus  kmedoids, b=2, planned updates, wait            0.0±0.0      0.0±0.0            0.0±0.0
+  kmedoids, b=2, planned + replaced, detour  minus  kmedoids, b=2, planned + replaced, wait      0.0±0.0      0.0±0.0            0.0±0.0
+  stripes, b=1, no updates, detour  minus  stripes, b=1, no updates, wait                     -39.0±6.9*     2.3±1.5*  -16088.9±12728.7*
+  stripes, b=1, planned updates, detour  minus  stripes, b=1, planned updates, wait           -39.0±6.9*     2.3±1.5*  -16088.9±12728.7*
+  stripes, b=1, planned + replaced, detour  minus  stripes, b=1, planned + replaced, wait        0.0±0.0      0.2±0.5            0.0±0.0
+  stripes, b=2, no updates, detour  minus  stripes, b=2, no updates, wait                        0.0±0.0      0.0±0.0            0.0±0.0
+  stripes, b=2, planned updates, detour  minus  stripes, b=2, planned updates, wait              0.0±0.0      0.0±0.0            0.0±0.0
+  stripes, b=2, planned + replaced, detour  minus  stripes, b=2, planned + replaced, wait        0.0±0.0      0.0±0.0            0.0±0.0
+
+  segment, hit: one per border, after the attack   (RTT common: 121 + 98 + 94 + 98 + 121 of 121 + 98 + 95 + 101 + 124 trips)
+                                              lost %   late %   loop %  link err %  unfinished %  fallback %  in 200 ms %  in 500 ms %  in 2000 ms %      RTT ms  RTT common         RTT p97  x ideal       hops    loops  stored %   resent  reroutes     asks      ask ms  ask share %  new borders
+  kmedoids, b=1, no updates, wait            0.6±1.1  0.4±1.1  0.2±0.4     0.0±0.0       0.0±0.0     2.0±2.0     52.2±4.0     91.3±9.0      96.4±4.2   195.7±9.9  195.9±11.7  6954.3±11203.1  1.7±0.1  55.6±11.5  0.4±0.6   3.7±5.0  2.2±0.6   0.0±0.0  0.4±0.7   60.2±37.9      0.2±0.2      0.0±0.0
+  kmedoids, b=1, planned updates, wait       0.6±1.1  0.4±1.1  0.2±0.4     0.0±0.0       0.0±0.0     2.0±2.0     52.2±4.0     91.3±9.0      96.4±4.2   195.7±9.9  195.9±11.7  6954.3±11203.1  1.7±0.1  55.6±11.5  0.4±0.6   3.7±5.0  2.2±0.6   0.0±0.0  0.4±0.7   60.2±37.9      0.2±0.2      0.0±0.0
+  kmedoids, b=1, planned + replaced, wait    0.7±0.9  0.2±0.5  0.5±0.9     0.0±0.0       0.0±0.0     0.8±1.6     51.2±3.2     91.1±5.1      95.8±4.2  194.1±12.6  193.7±13.2  8148.6±15032.5  1.7±0.1   56.6±8.5  0.3±0.3   3.9±5.1  2.3±0.5   0.0±0.0  0.1±0.2   57.8±25.9      0.4±0.4      0.0±0.0
+  kmedoids, b=1, no updates, detour          0.6±1.1  0.4±1.1  0.2±0.4     0.0±0.0       0.0±0.0     2.0±2.0     50.9±4.9     91.5±8.6      96.4±4.2  195.6±14.8  195.5±15.0  6955.4±11207.8  1.7±0.1  55.6±11.5  0.4±0.6   3.7±5.0  2.2±0.5   0.0±0.0  0.4±0.7   64.3±32.2      0.2±0.1      0.0±0.0
+  kmedoids, b=1, planned updates, detour     0.6±1.1  0.4±1.1  0.2±0.4     0.0±0.0       0.0±0.0     2.0±2.0     50.9±4.9     91.5±8.6      96.4±4.2  195.6±14.8  195.5±15.0  6955.4±11207.8  1.7±0.1  55.6±11.5  0.4±0.6   3.7±5.0  2.2±0.5   0.0±0.0  0.4±0.7   64.3±32.2      0.2±0.1      0.0±0.0
+  kmedoids, b=1, planned + replaced, detour  0.7±0.9  0.2±0.5  0.5±0.9     0.0±0.0       0.0±0.0     0.8±1.6     51.2±3.2     91.1±5.1      95.8±4.2  196.1±15.9  195.0±17.1  8147.9±15032.8  1.7±0.0   56.6±8.5  0.3±0.3   3.9±5.1  2.3±0.5   0.0±0.0  0.1±0.2   59.5±24.9      0.4±0.4      0.0±0.0
+  kmedoids, b=2, no updates, wait            0.4±1.1  0.4±1.1  0.0±0.0     0.0±0.0       0.0±0.0     1.2±1.6     63.7±6.4     97.5±3.7      98.8±1.4  169.7±20.6  170.2±20.0     401.4±149.4  1.4±0.1   44.0±9.5  0.2±0.1   1.2±1.4  1.8±0.4   0.0±0.0  0.4±0.7   42.7±30.8      0.1±0.0      0.0±0.0
+  kmedoids, b=2, planned updates, wait       0.4±1.1  0.4±1.1  0.0±0.0     0.0±0.0       0.0±0.0     1.2±1.6     63.7±6.4     97.5±3.7      98.8±1.4  169.7±20.6  170.2±20.0     401.4±149.4  1.4±0.1   44.0±9.5  0.2±0.1   1.2±1.4  1.8±0.4   0.0±0.0  0.4±0.7   42.7±30.8      0.1±0.0      0.0±0.0
+  kmedoids, b=2, planned + replaced, wait    0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.2±0.6    64.6±13.6     98.5±2.1      99.6±0.6  170.1±17.5  170.2±18.7     399.1±119.3  1.4±0.1   43.3±8.3  0.2±0.2   0.4±0.6  1.8±0.4   0.0±0.0  0.1±0.2   42.3±44.3      0.2±0.2      0.0±0.0
+  kmedoids, b=2, no updates, detour          0.4±1.1  0.4±1.1  0.0±0.0     0.0±0.0       0.0±0.0     1.2±1.6     63.7±6.4     97.5±3.7      98.8±1.4  169.7±20.6  170.2±20.0     401.4±149.4  1.4±0.1   44.0±9.5  0.2±0.1   1.2±1.4  1.8±0.4   0.0±0.0  0.4±0.7   42.7±30.8      0.1±0.0      0.0±0.0
+  kmedoids, b=2, planned updates, detour     0.4±1.1  0.4±1.1  0.0±0.0     0.0±0.0       0.0±0.0     1.2±1.6     63.7±6.4     97.5±3.7      98.8±1.4  169.7±20.6  170.2±20.0     401.4±149.4  1.4±0.1   44.0±9.5  0.2±0.1   1.2±1.4  1.8±0.4   0.0±0.0  0.4±0.7   42.7±30.8      0.1±0.0      0.0±0.0
+  kmedoids, b=2, planned + replaced, detour  0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.2±0.6    64.6±13.6     98.5±2.1      99.6±0.6  170.1±17.5  170.2±18.7     399.1±119.3  1.4±0.1   43.3±8.3  0.2±0.2   0.4±0.6  1.8±0.4   0.0±0.0  0.1±0.2   42.3±44.3      0.2±0.2      0.0±0.0
+  stripes, b=1, no updates, wait             0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.2±0.5     68.4±9.3     98.1±2.5      98.8±2.2   175.9±9.3  176.4±10.5   1149.6±2194.0  1.4±0.1   39.0±3.5  0.2±0.2   1.4±2.7  1.6±0.3   0.0±0.0  0.0±0.0   78.7±32.9      0.2±0.3      0.0±0.0
+  stripes, b=1, planned updates, wait        0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.2±0.5     68.4±9.3     98.1±2.5      98.8±2.2   175.9±9.3  176.4±10.5   1149.6±2194.0  1.4±0.1   39.0±3.5  0.2±0.2   1.4±2.7  1.6±0.3   0.0±0.0  0.0±0.0   78.7±32.9      0.2±0.3      0.0±0.0
+  stripes, b=1, planned + replaced, wait     0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.0±0.0     73.4±4.8     99.5±1.3      99.5±1.3   172.0±6.1   172.2±6.1      286.7±27.8  1.4±0.1   37.2±2.5  0.0±0.0   0.5±1.3  1.5±0.1   0.0±0.0  0.0±0.0  99.9±349.2      0.1±0.2      0.0±0.0
+  stripes, b=1, no updates, detour           0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.2±0.5    69.8±10.1     98.1±2.5      98.8±2.2  175.4±11.1  175.5±11.3   1148.7±2195.2  1.4±0.1   39.0±3.5  0.2±0.2   1.4±2.7  1.7±0.2   0.0±0.0  0.0±0.0   83.0±21.3      0.2±0.3      0.0±0.0
+  stripes, b=1, planned updates, detour      0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.2±0.5    69.8±10.1     98.1±2.5      98.8±2.2  175.4±11.1  175.5±11.3   1148.7±2195.2  1.4±0.1   39.0±3.5  0.2±0.2   1.4±2.7  1.7±0.2   0.0±0.0  0.0±0.0   83.0±21.3      0.2±0.3      0.0±0.0
+  stripes, b=1, planned + replaced, detour   0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.0±0.0     73.2±4.9     99.5±1.3      99.5±1.3   171.8±5.8   171.8±5.7      286.7±27.8  1.4±0.1   37.2±2.5  0.0±0.0   0.5±1.3  1.5±0.1   0.0±0.0  0.0±0.0  99.9±349.2      0.1±0.2      0.0±0.0
+  stripes, b=2, no updates, wait             0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.0±0.0     75.8±2.3    100.0±0.0     100.0±0.0   166.7±3.7   166.9±3.5      266.0±14.7  1.3±0.1   35.9±0.9  0.2±0.2   0.0±0.0  1.5±0.1   0.0±0.0  0.0±0.0   71.8±62.9      0.2±0.3      0.0±0.0
+  stripes, b=2, planned updates, wait        0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.0±0.0     75.8±2.3    100.0±0.0     100.0±0.0   166.7±3.7   166.9±3.5      266.0±14.7  1.3±0.1   35.9±0.9  0.2±0.2   0.0±0.0  1.5±0.1   0.0±0.0  0.0±0.0   71.8±62.9      0.2±0.3      0.0±0.0
+  stripes, b=2, planned + replaced, wait     0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.0±0.0     80.0±3.0     99.8±0.6     100.0±0.0   165.6±3.7   165.5±3.7      270.9±21.3  1.3±0.0   35.9±0.9  0.2±0.3   0.0±0.0  1.5±0.1   0.0±0.0  0.0±0.0  46.9±123.1      0.2±0.4      0.0±0.0
+  stripes, b=2, no updates, detour           0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.0±0.0     75.8±2.3    100.0±0.0     100.0±0.0   166.7±3.7   166.9±3.5      266.0±14.7  1.3±0.1   35.9±0.9  0.2±0.2   0.0±0.0  1.5±0.1   0.0±0.0  0.0±0.0   71.8±62.9      0.2±0.3      0.0±0.0
+  stripes, b=2, planned updates, detour      0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.0±0.0     75.8±2.3    100.0±0.0     100.0±0.0   166.7±3.7   166.9±3.5      266.0±14.7  1.3±0.1   35.9±0.9  0.2±0.2   0.0±0.0  1.5±0.1   0.0±0.0  0.0±0.0   71.8±62.9      0.2±0.3      0.0±0.0
+  stripes, b=2, planned + replaced, detour   0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.0±0.0     80.0±3.0     99.8±0.6     100.0±0.0   165.6±3.7   165.5±3.7      270.9±21.3  1.3±0.0   35.9±0.9  0.2±0.3   0.0±0.0  1.5±0.1   0.0±0.0  0.0±0.0  46.9±123.1      0.2±0.4      0.0±0.0
+
+  Differences: segment, hit: one per border, after the attack
+                                                                                                lost %  in 500 ms %   RTT common
+  kmedoids, b=1, planned updates, wait  minus  kmedoids, b=1, no updates, wait                 0.0±0.0      0.0±0.0      0.0±0.0
+  kmedoids, b=1, planned + replaced, wait  minus  kmedoids, b=1, no updates, wait              0.2±1.0    -0.2±11.4    -2.1±10.2
+  kmedoids, b=1, planned updates, detour  minus  kmedoids, b=1, no updates, detour             0.0±0.0      0.0±0.0      0.0±0.0
+  kmedoids, b=1, planned + replaced, detour  minus  kmedoids, b=1, no updates, detour          0.2±1.0    -0.4±11.0    -0.5±18.0
+  kmedoids, b=2, planned updates, wait  minus  kmedoids, b=2, no updates, wait                 0.0±0.0      0.0±0.0      0.0±0.0
+  kmedoids, b=2, planned + replaced, wait  minus  kmedoids, b=2, no updates, wait             -0.4±1.1      1.0±3.5     0.0±19.7
+  kmedoids, b=2, planned updates, detour  minus  kmedoids, b=2, no updates, detour             0.0±0.0      0.0±0.0      0.0±0.0
+  kmedoids, b=2, planned + replaced, detour  minus  kmedoids, b=2, no updates, detour         -0.4±1.1      1.0±3.5     0.0±19.7
+  stripes, b=1, planned updates, wait  minus  stripes, b=1, no updates, wait                   0.0±0.0      0.0±0.0      0.0±0.0
+  stripes, b=1, planned + replaced, wait  minus  stripes, b=1, no updates, wait                0.0±0.0      1.4±2.7    -4.3±10.5
+  stripes, b=1, planned updates, detour  minus  stripes, b=1, no updates, detour               0.0±0.0      0.0±0.0      0.0±0.0
+  stripes, b=1, planned + replaced, detour  minus  stripes, b=1, no updates, detour            0.0±0.0      1.4±2.7    -3.7±12.3
+  stripes, b=2, planned updates, wait  minus  stripes, b=2, no updates, wait                   0.0±0.0      0.0±0.0      0.0±0.0
+  stripes, b=2, planned + replaced, wait  minus  stripes, b=2, no updates, wait                0.0±0.0     -0.2±0.6     -1.4±3.8
+  stripes, b=2, planned updates, detour  minus  stripes, b=2, no updates, detour               0.0±0.0      0.0±0.0      0.0±0.0
+  stripes, b=2, planned + replaced, detour  minus  stripes, b=2, no updates, detour            0.0±0.0     -0.2±0.6     -1.4±3.8
+  stripes, b=1, no updates, wait  minus  kmedoids, b=1, no updates, wait                      -0.6±1.1     6.8±10.6  -19.4±13.6*
+  stripes, b=1, planned updates, wait  minus  kmedoids, b=1, planned updates, wait            -0.6±1.1     6.8±10.6  -19.4±13.6*
+  stripes, b=1, planned + replaced, wait  minus  kmedoids, b=1, planned + replaced, wait      -0.7±0.9     8.4±4.3*  -21.5±15.5*
+  stripes, b=1, no updates, detour  minus  kmedoids, b=1, no updates, detour                  -0.6±1.1     6.6±10.2  -20.0±16.6*
+  stripes, b=1, planned updates, detour  minus  kmedoids, b=1, planned updates, detour        -0.6±1.1     6.6±10.2  -20.0±16.6*
+  stripes, b=1, planned + replaced, detour  minus  kmedoids, b=1, planned + replaced, detour  -0.7±0.9     8.4±4.3*  -23.2±18.6*
+  stripes, b=2, no updates, wait  minus  kmedoids, b=2, no updates, wait                      -0.4±1.1      2.5±3.7    -3.3±20.9
+  stripes, b=2, planned updates, wait  minus  kmedoids, b=2, planned updates, wait            -0.4±1.1      2.5±3.7    -3.3±20.9
+  stripes, b=2, planned + replaced, wait  minus  kmedoids, b=2, planned + replaced, wait       0.0±0.0      1.3±2.4    -4.8±21.2
+  stripes, b=2, no updates, detour  minus  kmedoids, b=2, no updates, detour                  -0.4±1.1      2.5±3.7    -3.3±20.9
+  stripes, b=2, planned updates, detour  minus  kmedoids, b=2, planned updates, detour        -0.4±1.1      2.5±3.7    -3.3±20.9
+  stripes, b=2, planned + replaced, detour  minus  kmedoids, b=2, planned + replaced, detour   0.0±0.0      1.3±2.4    -4.8±21.2
+  kmedoids, b=1, no updates, detour  minus  kmedoids, b=1, no updates, wait                    0.0±0.0      0.2±0.6     -0.4±5.0
+  kmedoids, b=1, planned updates, detour  minus  kmedoids, b=1, planned updates, wait          0.0±0.0      0.2±0.6     -0.4±5.0
+  kmedoids, b=1, planned + replaced, detour  minus  kmedoids, b=1, planned + replaced, wait    0.0±0.0      0.0±0.0      1.3±4.6
+  kmedoids, b=2, no updates, detour  minus  kmedoids, b=2, no updates, wait                    0.0±0.0      0.0±0.0      0.0±0.0
+  kmedoids, b=2, planned updates, detour  minus  kmedoids, b=2, planned updates, wait          0.0±0.0      0.0±0.0      0.0±0.0
+  kmedoids, b=2, planned + replaced, detour  minus  kmedoids, b=2, planned + replaced, wait    0.0±0.0      0.0±0.0      0.0±0.0
+  stripes, b=1, no updates, detour  minus  stripes, b=1, no updates, wait                      0.0±0.0      0.0±0.0     -0.9±1.5
+  stripes, b=1, planned updates, detour  minus  stripes, b=1, planned updates, wait            0.0±0.0      0.0±0.0     -0.9±1.5
+  stripes, b=1, planned + replaced, detour  minus  stripes, b=1, planned + replaced, wait      0.0±0.0      0.0±0.0     -0.4±1.2
+  stripes, b=2, no updates, detour  minus  stripes, b=2, no updates, wait                      0.0±0.0      0.0±0.0      0.0±0.0
+  stripes, b=2, planned updates, detour  minus  stripes, b=2, planned updates, wait            0.0±0.0      0.0±0.0      0.0±0.0
+  stripes, b=2, planned + replaced, detour  minus  stripes, b=2, planned + replaced, wait      0.0±0.0      0.0±0.0      0.0±0.0
+
+  segment, hit: all, before the attack   (RTT common: 80 + 105 + 112 + 85 + 80 of 84 + 105 + 113 + 86 + 80 trips)
+                                              lost %   late %   loop %  link err %  unfinished %  fallback %  in 200 ms %  in 500 ms %  in 2000 ms %      RTT ms  RTT common         RTT p97  x ideal       hops    loops  stored %   resent  reroutes     asks       ask ms  ask share %  new borders
+  kmedoids, b=1, no updates, wait            1.4±2.4  1.2±2.6  0.2±0.5     0.0±0.0       0.0±0.0     0.2±0.7     54.3±7.2     92.8±8.1      95.9±4.7  188.4±16.7  188.4±16.7  8098.3±14258.5  1.6±0.2  50.7±10.1  0.3±0.4   4.1±4.7  2.2±0.4   0.0±0.0  0.2±0.6  122.2±180.6      0.1±0.3      0.0±0.0
+  kmedoids, b=1, planned updates, wait       1.4±2.4  1.2±2.6  0.2±0.5     0.0±0.0       0.0±0.0     0.2±0.7     54.3±7.2     92.8±8.1      95.9±4.7  188.4±16.7  188.4±16.7  8098.3±14258.5  1.6±0.2  50.7±10.1  0.3±0.4   4.1±4.7  2.2±0.4   0.0±0.0  0.2±0.6  122.2±180.6      0.1±0.3      0.0±0.0
+  kmedoids, b=1, planned + replaced, wait    1.1±2.6  1.0±2.6  0.2±0.5     0.0±0.0       0.0±0.0     0.2±0.7     54.3±7.2     92.8±8.1      95.9±4.7  188.4±16.7  188.4±16.7  8098.7±14258.0  1.6±0.2  50.7±10.0  0.3±0.4   4.1±4.7  2.2±0.4   0.0±0.0  0.7±1.8  141.7±112.9      0.2±0.3      0.0±0.0
+  kmedoids, b=1, no updates, detour          1.1±2.6  1.0±2.6  0.2±0.5     0.0±0.0       0.0±0.0     0.2±0.7     54.3±7.2     92.8±8.1      95.9±4.7  188.4±16.7  188.4±16.7  8098.7±14258.0  1.6±0.2  50.7±10.0  0.3±0.4   3.9±5.1  2.2±0.4   0.0±0.1  0.0±0.1  122.2±180.6      0.3±0.7      0.0±0.0
+  kmedoids, b=1, planned updates, detour     1.1±2.6  1.0±2.6  0.2±0.5     0.0±0.0       0.0±0.0     0.2±0.7     54.3±7.2     92.8±8.1      95.9±4.7  188.4±16.7  188.4±16.7  8098.7±14258.0  1.6±0.2  50.7±10.0  0.3±0.4   3.9±5.1  2.2±0.4   0.0±0.1  0.0±0.1  122.2±180.6      0.3±0.7      0.0±0.0
+  kmedoids, b=1, planned + replaced, detour  1.1±2.6  1.0±2.6  0.2±0.5     0.0±0.0       0.0±0.0     0.2±0.7     54.3±7.2     92.8±8.1      95.9±4.7  188.4±16.7  188.4±16.7  8098.7±14258.0  1.6±0.2  50.7±10.0  0.3±0.4   3.9±5.1  2.2±0.4   0.0±0.1  0.7±1.8  141.7±112.9      0.3±0.7      0.0±0.0
+  kmedoids, b=2, no updates, wait            0.2±0.6  0.2±0.6  0.0±0.0     0.0±0.0       0.0±0.0     0.0±0.0    66.0±10.0     99.3±0.8      99.8±0.6  161.8±16.3  161.8±18.0      354.7±74.8  1.4±0.1   41.8±7.7  0.3±0.3   0.2±0.6  1.7±0.3   0.0±0.0  0.3±0.9  155.3±567.7      0.1±0.3      0.0±0.0
+  kmedoids, b=2, planned updates, wait       0.2±0.6  0.2±0.6  0.0±0.0     0.0±0.0       0.0±0.0     0.0±0.0    66.0±10.0     99.3±0.8      99.8±0.6  161.8±16.3  161.8±18.0      354.7±74.8  1.4±0.1   41.8±7.7  0.3±0.3   0.2±0.6  1.7±0.3   0.0±0.0  0.3±0.9  155.3±567.7      0.1±0.3      0.0±0.0
+  kmedoids, b=2, planned + replaced, wait    0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.0±0.0    66.0±10.0     99.3±0.8      99.8±0.6  161.9±16.3  161.8±18.0      356.6±70.4  1.4±0.1   41.8±7.6  0.3±0.3   0.2±0.6  1.7±0.3   0.0±0.0  0.0±0.1  155.3±567.7      0.2±0.4      0.0±0.0
+  kmedoids, b=2, no updates, detour          0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.0±0.0    66.0±10.0     99.3±0.8      99.8±0.6  161.9±16.3  161.8±18.0      356.6±70.4  1.4±0.1   41.8±7.7  0.3±0.3   0.0±0.0  1.7±0.3   0.0±0.0  0.1±0.2  155.3±567.7      0.3±0.6      0.0±0.0
+  kmedoids, b=2, planned updates, detour     0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.0±0.0    66.0±10.0     99.3±0.8      99.8±0.6  161.9±16.3  161.8±18.0      356.6±70.4  1.4±0.1   41.8±7.7  0.3±0.3   0.0±0.0  1.7±0.3   0.0±0.0  0.1±0.2  155.3±567.7      0.3±0.6      0.0±0.0
+  kmedoids, b=2, planned + replaced, detour  0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.0±0.0    66.0±10.0     99.3±0.8      99.8±0.6  161.9±16.3  161.8±18.0      356.6±70.4  1.4±0.1   41.9±7.6  0.3±0.3   0.0±0.0  1.7±0.3   0.0±0.0  0.1±0.1  155.3±567.7      0.3±0.6      0.0±0.0
+  stripes, b=1, no updates, wait             0.2±0.6  0.2±0.6  0.0±0.0     0.0±0.0       0.0±0.0     0.4±1.1     73.8±6.0     98.1±5.2      98.4±4.5  167.1±12.5  166.3±12.9   2892.5±7165.3  1.4±0.1   37.4±2.1  0.3±0.4   1.9±5.2  1.5±0.0   0.0±0.0  0.2±0.6   80.4±127.7      0.3±0.3      0.0±0.0
+  stripes, b=1, planned updates, wait        0.2±0.6  0.2±0.6  0.0±0.0     0.0±0.0       0.0±0.0     0.4±1.1     73.8±6.0     98.1±5.2      98.4±4.5  167.1±12.5  166.3±12.9   2892.5±7165.3  1.4±0.1   37.4±2.1  0.3±0.4   1.9±5.2  1.5±0.0   0.0±0.0  0.2±0.6   80.4±127.7      0.3±0.3      0.0±0.0
+  stripes, b=1, planned + replaced, wait     0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.4±1.1     73.8±6.0     98.1±5.2      98.4±4.5  167.4±11.9  166.3±12.9   2856.6±7065.8  1.4±0.1   37.4±2.1  0.3±0.4   1.9±5.2  1.5±0.0   0.0±0.0  0.0±0.1   80.4±127.7      0.3±0.3      0.0±0.0
+  stripes, b=1, no updates, detour           0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.4±1.1     73.8±6.0     98.1±5.2      98.4±4.5  167.4±11.9  166.3±12.9   2856.6±7065.8  1.4±0.1   37.4±2.1  0.3±0.4   1.6±4.5  1.5±0.0   0.0±0.1  0.1±0.1   80.4±127.7      0.5±0.6      0.0±0.0
+  stripes, b=1, planned updates, detour      0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.4±1.1     73.8±6.0     98.1±5.2      98.4±4.5  167.4±11.9  166.3±12.9   2856.6±7065.8  1.4±0.1   37.4±2.1  0.3±0.4   1.6±4.5  1.5±0.0   0.0±0.1  0.1±0.1   80.4±127.7      0.5±0.6      0.0±0.0
+  stripes, b=1, planned + replaced, detour   0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.4±1.1     73.8±6.0     98.1±5.2      98.4±4.5  167.4±11.9  166.3±12.9   2856.6±7065.8  1.4±0.1   37.4±2.1  0.3±0.4   1.6±4.5  1.5±0.0   0.0±0.1  0.1±0.1   80.4±127.7      0.5±0.6      0.0±0.0
+  stripes, b=2, no updates, wait             0.2±0.6  0.2±0.6  0.0±0.0     0.0±0.0       0.0±0.0     0.0±0.0     80.1±3.2     99.8±0.6      99.8±0.6  157.2±12.9  157.2±12.9      295.7±57.2  1.3±0.1   36.0±2.1  0.3±0.3   0.2±0.6  1.4±0.1   0.0±0.0  0.3±0.9   86.0±124.4      0.3±0.4      0.0±0.0
+  stripes, b=2, planned updates, wait        0.2±0.6  0.2±0.6  0.0±0.0     0.0±0.0       0.0±0.0     0.0±0.0     80.1±3.2     99.8±0.6      99.8±0.6  157.2±12.9  157.2±12.9      295.7±57.2  1.3±0.1   36.0±2.1  0.3±0.3   0.2±0.6  1.4±0.1   0.0±0.0  0.3±0.9   86.0±124.4      0.3±0.4      0.0±0.0
+  stripes, b=2, planned + replaced, wait     0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.0±0.0     80.1±3.2     99.8±0.6      99.8±0.6  157.3±12.6  157.2±12.9      297.0±56.1  1.3±0.1   36.0±2.1  0.3±0.3   0.2±0.6  1.4±0.1   0.0±0.0  0.0±0.1   86.0±124.4      0.4±0.3      0.0±0.0
+  stripes, b=2, no updates, detour           0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.0±0.0     80.1±3.2     99.8±0.6      99.8±0.6  157.3±12.6  157.2±12.9      297.0±56.1  1.3±0.1   36.0±2.1  0.3±0.3   0.0±0.0  1.4±0.1   0.0±0.0  0.1±0.2   86.0±124.4      0.6±0.5      0.0±0.0
+  stripes, b=2, planned updates, detour      0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.0±0.0     80.1±3.2     99.8±0.6      99.8±0.6  157.3±12.6  157.2±12.9      297.0±56.1  1.3±0.1   36.0±2.1  0.3±0.3   0.0±0.0  1.4±0.1   0.0±0.0  0.1±0.2   86.0±124.4      0.6±0.5      0.0±0.0
+  stripes, b=2, planned + replaced, detour   0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.0±0.0     80.1±3.2     99.8±0.6      99.8±0.6  157.3±12.6  157.2±12.9      297.0±56.1  1.3±0.1   36.0±2.1  0.3±0.3   0.0±0.0  1.4±0.1   0.0±0.0  0.1±0.1   86.0±124.4      0.5±0.5      0.0±0.0
+
+  Differences: segment, hit: all, before the attack
+                                                                                                lost %  in 500 ms %   RTT common
+  kmedoids, b=1, planned updates, wait  minus  kmedoids, b=1, no updates, wait                 0.0±0.0      0.0±0.0      0.0±0.0
+  kmedoids, b=1, planned + replaced, wait  minus  kmedoids, b=1, no updates, wait             -0.2±0.6      0.0±0.0      0.0±0.0
+  kmedoids, b=1, planned updates, detour  minus  kmedoids, b=1, no updates, detour             0.0±0.0      0.0±0.0      0.0±0.0
+  kmedoids, b=1, planned + replaced, detour  minus  kmedoids, b=1, no updates, detour          0.0±0.0      0.0±0.0      0.0±0.0
+  kmedoids, b=2, planned updates, wait  minus  kmedoids, b=2, no updates, wait                 0.0±0.0      0.0±0.0      0.0±0.0
+  kmedoids, b=2, planned + replaced, wait  minus  kmedoids, b=2, no updates, wait             -0.2±0.6      0.0±0.0      0.0±0.0
+  kmedoids, b=2, planned updates, detour  minus  kmedoids, b=2, no updates, detour             0.0±0.0      0.0±0.0      0.0±0.0
+  kmedoids, b=2, planned + replaced, detour  minus  kmedoids, b=2, no updates, detour          0.0±0.0      0.0±0.0      0.0±0.0
+  stripes, b=1, planned updates, wait  minus  stripes, b=1, no updates, wait                   0.0±0.0      0.0±0.0      0.0±0.0
+  stripes, b=1, planned + replaced, wait  minus  stripes, b=1, no updates, wait               -0.2±0.6      0.0±0.0      0.0±0.0
+  stripes, b=1, planned updates, detour  minus  stripes, b=1, no updates, detour               0.0±0.0      0.0±0.0      0.0±0.0
+  stripes, b=1, planned + replaced, detour  minus  stripes, b=1, no updates, detour            0.0±0.0      0.0±0.0      0.0±0.0
+  stripes, b=2, planned updates, wait  minus  stripes, b=2, no updates, wait                   0.0±0.0      0.0±0.0      0.0±0.0
+  stripes, b=2, planned + replaced, wait  minus  stripes, b=2, no updates, wait               -0.2±0.6      0.0±0.0      0.0±0.0
+  stripes, b=2, planned updates, detour  minus  stripes, b=2, no updates, detour               0.0±0.0      0.0±0.0      0.0±0.0
+  stripes, b=2, planned + replaced, detour  minus  stripes, b=2, no updates, detour            0.0±0.0      0.0±0.0      0.0±0.0
+  stripes, b=1, no updates, wait  minus  kmedoids, b=1, no updates, wait                      -1.1±2.6     5.3±11.7  -22.1±18.9*
+  stripes, b=1, planned updates, wait  minus  kmedoids, b=1, planned updates, wait            -1.1±2.6     5.3±11.7  -22.1±18.9*
+  stripes, b=1, planned + replaced, wait  minus  kmedoids, b=1, planned + replaced, wait      -1.1±2.6     5.3±11.7  -22.1±18.9*
+  stripes, b=1, no updates, detour  minus  kmedoids, b=1, no updates, detour                  -1.1±2.6     5.3±11.7  -22.1±18.9*
+  stripes, b=1, planned updates, detour  minus  kmedoids, b=1, planned updates, detour        -1.1±2.6     5.3±11.7  -22.1±18.9*
+  stripes, b=1, planned + replaced, detour  minus  kmedoids, b=1, planned + replaced, detour  -1.1±2.6     5.3±11.7  -22.1±18.9*
+  stripes, b=2, no updates, wait  minus  kmedoids, b=2, no updates, wait                       0.0±0.0      0.4±0.7    -4.6±23.6
+  stripes, b=2, planned updates, wait  minus  kmedoids, b=2, planned updates, wait             0.0±0.0      0.4±0.7    -4.6±23.6
+  stripes, b=2, planned + replaced, wait  minus  kmedoids, b=2, planned + replaced, wait       0.0±0.0      0.4±0.7    -4.6±23.6
+  stripes, b=2, no updates, detour  minus  kmedoids, b=2, no updates, detour                   0.0±0.0      0.4±0.7    -4.6±23.6
+  stripes, b=2, planned updates, detour  minus  kmedoids, b=2, planned updates, detour         0.0±0.0      0.4±0.7    -4.6±23.6
+  stripes, b=2, planned + replaced, detour  minus  kmedoids, b=2, planned + replaced, detour   0.0±0.0      0.4±0.7    -4.6±23.6
+  kmedoids, b=1, no updates, detour  minus  kmedoids, b=1, no updates, wait                   -0.2±0.6      0.0±0.0      0.0±0.0
+  kmedoids, b=1, planned updates, detour  minus  kmedoids, b=1, planned updates, wait         -0.2±0.6      0.0±0.0      0.0±0.0
+  kmedoids, b=1, planned + replaced, detour  minus  kmedoids, b=1, planned + replaced, wait    0.0±0.0      0.0±0.0      0.0±0.0
+  kmedoids, b=2, no updates, detour  minus  kmedoids, b=2, no updates, wait                   -0.2±0.6      0.0±0.0      0.0±0.0
+  kmedoids, b=2, planned updates, detour  minus  kmedoids, b=2, planned updates, wait         -0.2±0.6      0.0±0.0      0.0±0.0
+  kmedoids, b=2, planned + replaced, detour  minus  kmedoids, b=2, planned + replaced, wait    0.0±0.0      0.0±0.0      0.0±0.0
+  stripes, b=1, no updates, detour  minus  stripes, b=1, no updates, wait                     -0.2±0.6      0.0±0.0      0.0±0.0
+  stripes, b=1, planned updates, detour  minus  stripes, b=1, planned updates, wait           -0.2±0.6      0.0±0.0      0.0±0.0
+  stripes, b=1, planned + replaced, detour  minus  stripes, b=1, planned + replaced, wait      0.0±0.0      0.0±0.0      0.0±0.0
+  stripes, b=2, no updates, detour  minus  stripes, b=2, no updates, wait                     -0.2±0.6      0.0±0.0      0.0±0.0
+  stripes, b=2, planned updates, detour  minus  stripes, b=2, planned updates, wait           -0.2±0.6      0.0±0.0      0.0±0.0
+  stripes, b=2, planned + replaced, detour  minus  stripes, b=2, planned + replaced, wait      0.0±0.0      0.0±0.0      0.0±0.0
+
+  segment, hit: all, during the attack   (RTT common: 22 + 16 + 23 + 31 + 18 of 95 + 97 + 92 + 113 + 96 trips)
+                                               lost %    late %    loop %  link err %  unfinished %  fallback %  in 200 ms %  in 500 ms %  in 2000 ms %          RTT ms       RTT common          RTT p97      x ideal       hops    loops  stored %   resent  reroutes       asks      ask ms  ask share %  new borders
+  kmedoids, b=1, no updates, wait            57.8±3.4  57.8±3.4   0.0±0.0     0.0±0.0       0.0±0.0     0.4±1.0      8.7±2.8      9.3±2.9       9.8±3.4  24264.2±3808.9   14475.7±9552.5  67036.3±18041.9   221.4±77.5  41.8±13.4  0.2±0.3  90.7±2.9  1.0±0.3   0.2±0.0   66.0±2.3   200.0±0.0     22.3±1.7      0.0±0.0
+  kmedoids, b=1, planned updates, wait       57.8±3.4  57.8±3.4   0.0±0.0     0.0±0.0       0.0±0.0     0.4±1.0      8.7±2.8      9.3±2.9       9.8±3.4  24264.2±3808.9   14475.7±9552.5  67036.3±18041.9   221.4±77.5  41.8±13.4  0.2±0.3  90.7±2.9  1.0±0.3   0.2±0.0   66.0±2.3   200.0±0.0     22.3±1.7      0.0±0.0
+  kmedoids, b=1, planned + replaced, wait     0.0±0.0   0.0±0.0   0.0±0.0     0.0±0.0       0.0±0.0     0.8±2.3     48.5±8.5     93.7±9.3      96.7±6.1      210.4±38.0       150.1±49.4  10349.7±25779.8      1.8±0.3  52.7±14.0  0.1±0.2   4.2±6.1  2.2±0.7   0.0±0.0    0.2±0.3  171.9±48.4      0.9±0.6      3.0±0.0
+  kmedoids, b=1, no updates, detour          25.5±7.1   0.0±0.0  25.5±7.1     0.0±0.0       0.0±0.0     0.4±1.0      8.7±2.8      9.3±2.9      38.6±7.7    1828.2±382.6     1443.5±489.5    7375.2±1034.0     18.6±1.5   38.6±2.3  6.9±1.7   0.0±0.0  1.6±0.3  10.2±1.8   20.5±3.5   200.0±0.0     80.3±2.7      0.0±0.0
+  kmedoids, b=1, planned updates, detour     25.5±7.1   0.0±0.0  25.5±7.1     0.0±0.0       0.0±0.0     0.4±1.0      8.7±2.8      9.3±2.9      38.6±7.7    1828.2±382.6     1443.5±489.5    7375.2±1034.0     18.6±1.5   38.6±2.3  6.9±1.7   0.0±0.0  1.6±0.3  10.2±1.8   20.5±3.5   200.0±0.0     80.3±2.7      0.0±0.0
+  kmedoids, b=1, planned + replaced, detour   0.0±0.0   0.0±0.0   0.0±0.0     0.0±0.0       0.0±0.0     0.8±2.3     48.5±8.2     93.7±9.3      97.1±6.2      210.3±34.9       155.4±39.1  10047.9±25953.1      1.8±0.3  52.7±13.8  0.2±0.3   2.5±5.7  2.2±0.6   0.1±0.1    0.3±0.4  186.3±38.1      1.8±0.9      3.0±0.0
+  kmedoids, b=2, no updates, wait            57.8±3.4  57.8±3.4   0.0±0.0     0.0±0.0       0.0±0.0     0.4±1.0      9.1±2.8      9.3±2.9       9.5±3.0  23982.4±3599.4   14352.1±8930.4  66851.3±18085.9   220.7±77.1   34.1±8.4  0.1±0.2  90.5±3.0  0.7±0.2   0.1±0.0  103.7±3.7   200.0±0.0     34.9±2.9      0.0±0.0
+  kmedoids, b=2, planned updates, wait       57.8±3.4  57.8±3.4   0.0±0.0     0.0±0.0       0.0±0.0     0.4±1.0      9.1±2.8      9.3±2.9       9.5±3.0  23982.4±3599.4   14352.1±8930.4  66851.3±18085.9   220.7±77.1   34.1±8.4  0.1±0.2  90.5±3.0  0.7±0.2   0.1±0.0  103.7±3.7   200.0±0.0     34.9±2.9      0.0±0.0
+  kmedoids, b=2, planned + replaced, wait     0.0±0.0   0.0±0.0   0.0±0.0     0.0±0.0       0.0±0.0     0.8±2.3     58.7±7.9     96.9±3.4      98.4±2.0      181.7±14.1       140.7±29.0    1086.0±1849.9      1.6±0.2   44.9±8.0  0.3±0.3   1.6±2.0  1.8±0.3   0.0±0.0    0.2±0.4  184.9±41.9      1.2±0.5      6.0±0.0
+  kmedoids, b=2, no updates, detour          15.3±1.8   0.0±0.0  15.3±1.8     0.0±0.0       0.0±0.0     0.4±1.0      8.9±2.8      9.3±2.9      22.1±5.5    3528.7±822.4     2827.0±889.6   17660.6±3402.4     35.4±5.2   35.5±3.5  5.3±0.9   0.0±0.0  1.4±0.3   8.7±1.4   35.0±5.6   200.0±0.0     85.6±3.3      0.0±0.0
+  kmedoids, b=2, planned updates, detour     15.3±1.8   0.0±0.0  15.3±1.8     0.0±0.0       0.0±0.0     0.4±1.0      8.9±2.8      9.3±2.9      22.1±5.5    3528.7±822.4     2827.0±889.6   17660.6±3402.4     35.4±5.2   35.5±3.5  5.3±0.9   0.0±0.0  1.4±0.3   8.7±1.4   35.0±5.6   200.0±0.0     85.6±3.3      0.0±0.0
+  kmedoids, b=2, planned + replaced, detour   0.0±0.0   0.0±0.0   0.0±0.0     0.0±0.0       0.0±0.0     0.8±2.3     57.7±7.5     96.9±3.4      98.8±2.1      181.5±14.9       138.1±30.3     874.0±1265.5      1.6±0.2   45.0±8.0  0.3±0.3   0.4±1.2  1.8±0.3   0.1±0.1    0.3±0.4  186.3±38.0      1.8±0.9      6.0±0.0
+  stripes, b=1, no updates, wait             60.2±4.0  60.2±4.0   0.0±0.0     0.0±0.0       0.0±0.0     0.0±0.0      5.9±5.1      6.5±4.9       6.8±5.2  26038.7±6425.1  16008.9±13354.4   67011.0±4071.6  238.4±111.8   33.6±3.0  0.1±0.1  93.5±4.9  0.8±0.1   0.2±0.0   70.1±6.7   200.0±0.0     23.9±4.6      0.0±0.0
+  stripes, b=1, planned updates, wait        60.2±4.0  60.2±4.0   0.0±0.0     0.0±0.0       0.0±0.0     0.0±0.0      5.9±5.1      6.5±4.9       6.8±5.2  26038.7±6425.1  16008.9±13354.4   67011.0±4071.6  238.4±111.8   33.6±3.0  0.1±0.1  93.5±4.9  0.8±0.1   0.2±0.0   70.1±6.7   200.0±0.0     23.9±4.6      0.0±0.0
+  stripes, b=1, planned + replaced, wait      0.0±0.0   0.0±0.0   0.0±0.0     0.0±0.0       0.0±0.0     5.2±8.3     63.4±9.5     95.0±3.5      96.1±4.1      175.7±11.5       147.7±32.9  11721.4±27676.4      1.6±0.2   41.3±3.2  0.7±0.3   5.0±3.5  1.7±0.2   0.1±0.1    0.2±0.3  127.6±85.1      1.6±2.0      3.0±0.0
+  stripes, b=1, no updates, detour           21.2±4.9   0.0±0.0  21.2±4.9     0.0±0.0       0.0±0.0     0.0±0.0      6.3±4.9      8.8±4.3      44.1±9.2    1821.4±395.3     1319.8±346.9    7832.4±1931.4     16.6±3.3   35.2±3.4  5.7±1.3   0.0±0.0  1.4±0.3   9.1±1.3   18.2±2.6   200.0±0.0     83.6±6.2      0.0±0.0
+  stripes, b=1, planned updates, detour      21.2±4.9   0.0±0.0  21.2±4.9     0.0±0.0       0.0±0.0     0.0±0.0      6.3±4.9      8.8±4.3      44.1±9.2    1821.4±395.3     1319.8±346.9    7832.4±1931.4     16.6±3.3   35.2±3.4  5.7±1.3   0.0±0.0  1.4±0.3   9.1±1.3   18.2±2.6   200.0±0.0     83.6±6.2      0.0±0.0
+  stripes, b=1, planned + replaced, detour    0.0±0.0   0.0±0.0   0.0±0.0     0.0±0.0       0.0±0.0     5.2±8.3     63.6±9.3     95.2±3.9      96.4±3.8      175.0±10.7       147.7±32.9  11575.8±27772.0      1.6±0.2   41.3±3.1  0.7±0.3   3.3±3.0  1.7±0.2   0.1±0.1    0.3±0.3  154.7±81.1      2.6±2.3      3.0±0.0
+  stripes, b=2, no updates, wait             60.5±4.4  60.5±4.4   0.0±0.0     0.0±0.0       0.0±0.0     0.0±0.0      6.5±4.9      6.5±4.9       6.5±4.9  24413.9±6509.1  16172.1±13072.6   63964.2±5460.8  231.8±107.1   31.7±2.4  0.1±0.1  93.5±4.9  0.7±0.1   0.2±0.0  110.2±9.9   200.0±0.0     37.7±5.1      0.0±0.0
+  stripes, b=2, planned updates, wait        60.5±4.4  60.5±4.4   0.0±0.0     0.0±0.0       0.0±0.0     0.0±0.0      6.5±4.9      6.5±4.9       6.5±4.9  24413.9±6509.1  16172.1±13072.6   63964.2±5460.8  231.8±107.1   31.7±2.4  0.1±0.1  93.5±4.9  0.7±0.1   0.2±0.0  110.2±9.9   200.0±0.0     37.7±5.1      0.0±0.0
+  stripes, b=2, planned + replaced, wait      0.4±0.7   0.2±0.6   0.2±0.6     0.0±0.0       0.0±0.0     0.0±0.0     67.1±4.3     95.7±6.5      96.7±5.9       171.0±6.7       138.1±26.1   4291.0±10800.5      1.5±0.1   43.3±2.5  0.9±0.1   3.7±7.0  1.9±0.2   0.0±0.0    0.1±0.1   200.0±0.0      1.0±0.2      6.0±0.0
+  stripes, b=2, no updates, detour           16.1±1.7   0.0±0.0  16.1±1.7     0.0±0.0       0.0±0.0     0.0±0.0      6.5±4.9      6.5±4.9      19.6±6.6    3828.1±862.3     2578.4±697.5   16425.6±1642.0     35.2±7.0   35.3±2.4  5.3±0.2   0.0±0.0  1.5±0.2   8.9±0.6   35.6±2.3   200.0±0.0     88.3±5.9      0.0±0.0
+  stripes, b=2, planned updates, detour      16.1±1.7   0.0±0.0  16.1±1.7     0.0±0.0       0.0±0.0     0.0±0.0      6.5±4.9      6.5±4.9      19.6±6.6    3828.1±862.3     2578.4±697.5   16425.6±1642.0     35.2±7.0   35.3±2.4  5.3±0.2   0.0±0.0  1.5±0.2   8.9±0.6   35.6±2.3   200.0±0.0     88.3±5.9      0.0±0.0
+  stripes, b=2, planned + replaced, detour    0.4±0.7   0.2±0.6   0.2±0.6     0.0±0.0       0.0±0.0     0.0±0.0     66.9±4.7     95.7±6.5      97.1±6.2       171.0±6.5       138.1±26.1   4287.1±10803.3      1.5±0.1   43.3±2.5  0.9±0.1   2.7±6.9  1.9±0.2   0.0±0.0    0.1±0.1   200.0±0.0      1.5±0.5      6.0±0.0
+
+  Differences: segment, hit: all, during the attack
+                                                                                                  lost %  in 500 ms %         RTT common
+  kmedoids, b=1, planned updates, wait  minus  kmedoids, b=1, no updates, wait                   0.0±0.0      0.0±0.0            0.0±0.0
+  kmedoids, b=1, planned + replaced, wait  minus  kmedoids, b=1, no updates, wait             -57.8±3.4*    84.4±6.8*   -14325.6±9579.0*
+  kmedoids, b=1, planned updates, detour  minus  kmedoids, b=1, no updates, detour               0.0±0.0      0.0±0.0            0.0±0.0
+  kmedoids, b=1, planned + replaced, detour  minus  kmedoids, b=1, no updates, detour         -25.5±7.1*    84.4±6.8*     -1288.1±478.5*
+  kmedoids, b=2, planned updates, wait  minus  kmedoids, b=2, no updates, wait                   0.0±0.0      0.0±0.0            0.0±0.0
+  kmedoids, b=2, planned + replaced, wait  minus  kmedoids, b=2, no updates, wait             -57.8±3.4*    87.6±2.1*   -14211.5±8943.4*
+  kmedoids, b=2, planned updates, detour  minus  kmedoids, b=2, no updates, detour               0.0±0.0      0.0±0.0            0.0±0.0
+  kmedoids, b=2, planned + replaced, detour  minus  kmedoids, b=2, no updates, detour         -15.3±1.8*    87.6±2.1*     -2688.9±883.3*
+  stripes, b=1, planned updates, wait  minus  stripes, b=1, no updates, wait                     0.0±0.0      0.0±0.0            0.0±0.0
+  stripes, b=1, planned + replaced, wait  minus  stripes, b=1, no updates, wait               -60.2±4.0*    88.6±3.7*  -15861.2±13367.5*
+  stripes, b=1, planned updates, detour  minus  stripes, b=1, no updates, detour                 0.0±0.0      0.0±0.0            0.0±0.0
+  stripes, b=1, planned + replaced, detour  minus  stripes, b=1, no updates, detour           -21.2±4.9*    86.5±3.7*     -1172.1±333.8*
+  stripes, b=2, planned updates, wait  minus  stripes, b=2, no updates, wait                     0.0±0.0      0.0±0.0            0.0±0.0
+  stripes, b=2, planned + replaced, wait  minus  stripes, b=2, no updates, wait               -60.0±3.7*    89.2±4.6*  -16034.0±13085.6*
+  stripes, b=2, planned updates, detour  minus  stripes, b=2, no updates, detour                 0.0±0.0      0.0±0.0            0.0±0.0
+  stripes, b=2, planned + replaced, detour  minus  stripes, b=2, no updates, detour           -15.7±2.0*    89.2±4.6*     -2440.3±678.5*
+  stripes, b=1, no updates, wait  minus  kmedoids, b=1, no updates, wait                         2.4±3.5     -2.8±4.3      1533.3±7894.8
+  stripes, b=1, planned updates, wait  minus  kmedoids, b=1, planned updates, wait               2.4±3.5     -2.8±4.3      1533.3±7894.8
+  stripes, b=1, planned + replaced, wait  minus  kmedoids, b=1, planned + replaced, wait         0.0±0.0      1.3±8.7          -2.4±38.9
+  stripes, b=1, no updates, detour  minus  kmedoids, b=1, no updates, detour                    -4.4±9.6     -0.6±4.4       -123.7±712.2
+  stripes, b=1, planned updates, detour  minus  kmedoids, b=1, planned updates, detour          -4.4±9.6     -0.6±4.4       -123.7±712.2
+  stripes, b=1, planned + replaced, detour  minus  kmedoids, b=1, planned + replaced, detour     0.0±0.0      1.5±8.6          -7.7±29.5
+  stripes, b=2, no updates, wait  minus  kmedoids, b=2, no updates, wait                         2.7±5.5     -2.8±4.3      1820.0±7573.5
+  stripes, b=2, planned updates, wait  minus  kmedoids, b=2, planned updates, wait               2.7±5.5     -2.8±4.3      1820.0±7573.5
+  stripes, b=2, planned + replaced, wait  minus  kmedoids, b=2, planned + replaced, wait         0.4±0.7     -1.2±3.6          -2.5±25.8
+  stripes, b=2, no updates, detour  minus  kmedoids, b=2, no updates, detour                     0.8±1.7     -2.8±4.3      -248.6±1452.5
+  stripes, b=2, planned updates, detour  minus  kmedoids, b=2, planned updates, detour           0.8±1.7     -2.8±4.3      -248.6±1452.5
+  stripes, b=2, planned + replaced, detour  minus  kmedoids, b=2, planned + replaced, detour     0.4±0.7     -1.2±3.6           0.1±28.9
+  kmedoids, b=1, no updates, detour  minus  kmedoids, b=1, no updates, wait                   -32.2±6.5*      0.0±0.0   -13032.1±9212.2*
+  kmedoids, b=1, planned updates, detour  minus  kmedoids, b=1, planned updates, wait         -32.2±6.5*      0.0±0.0   -13032.1±9212.2*
+  kmedoids, b=1, planned + replaced, detour  minus  kmedoids, b=1, planned + replaced, wait      0.0±0.0      0.0±0.0           5.3±18.9
+  kmedoids, b=2, no updates, detour  minus  kmedoids, b=2, no updates, wait                   -42.5±2.9*      0.0±0.0   -11525.1±8418.3*
+  kmedoids, b=2, planned updates, detour  minus  kmedoids, b=2, planned updates, wait         -42.5±2.9*      0.0±0.0   -11525.1±8418.3*
+  kmedoids, b=2, planned + replaced, detour  minus  kmedoids, b=2, planned + replaced, wait      0.0±0.0      0.0±0.0           -2.6±7.2
+  stripes, b=1, no updates, detour  minus  stripes, b=1, no updates, wait                     -39.0±6.9*     2.3±1.5*  -14689.2±13267.0*
+  stripes, b=1, planned updates, detour  minus  stripes, b=1, planned updates, wait           -39.0±6.9*     2.3±1.5*  -14689.2±13267.0*
+  stripes, b=1, planned + replaced, detour  minus  stripes, b=1, planned + replaced, wait        0.0±0.0      0.2±0.5            0.0±0.0
+  stripes, b=2, no updates, detour  minus  stripes, b=2, no updates, wait                     -44.4±5.3*      0.0±0.0  -13593.7±12950.8*
+  stripes, b=2, planned updates, detour  minus  stripes, b=2, planned updates, wait           -44.4±5.3*      0.0±0.0  -13593.7±12950.8*
+  stripes, b=2, planned + replaced, detour  minus  stripes, b=2, planned + replaced, wait        0.0±0.0      0.0±0.0            0.0±0.0
+
+  segment, hit: all, after the attack   (RTT common: 121 + 98 + 94 + 98 + 121 of 121 + 98 + 95 + 101 + 124 trips)
+                                              lost %   late %   loop %  link err %  unfinished %  fallback %  in 200 ms %  in 500 ms %  in 2000 ms %      RTT ms  RTT common         RTT p97  x ideal       hops    loops  stored %   resent  reroutes     asks      ask ms  ask share %  new borders
+  kmedoids, b=1, no updates, wait            0.6±1.1  0.4±1.1  0.2±0.4     0.0±0.0       0.0±0.0     2.0±2.0     52.2±4.0     91.3±9.0      96.4±4.2   195.7±9.9  195.9±11.7  6954.3±11203.1  1.7±0.1  55.6±11.5  0.4±0.6   3.7±5.0  2.2±0.6   0.0±0.0  0.4±0.7   60.2±37.9      0.2±0.2      0.0±0.0
+  kmedoids, b=1, planned updates, wait       0.6±1.1  0.4±1.1  0.2±0.4     0.0±0.0       0.0±0.0     2.0±2.0     52.2±4.0     91.3±9.0      96.4±4.2   195.7±9.9  195.9±11.7  6954.3±11203.1  1.7±0.1  55.6±11.5  0.4±0.6   3.7±5.0  2.2±0.6   0.0±0.0  0.4±0.7   60.2±37.9      0.2±0.2      0.0±0.0
+  kmedoids, b=1, planned + replaced, wait    0.7±0.9  0.2±0.5  0.5±0.9     0.0±0.0       0.0±0.0     0.8±1.6     51.2±3.2     91.1±5.1      95.8±4.2  194.1±12.6  193.7±13.2  8148.6±15032.5  1.7±0.1   56.6±8.5  0.3±0.3   3.9±5.1  2.3±0.5   0.0±0.0  0.1±0.2   57.8±25.9      0.4±0.4      0.0±0.0
+  kmedoids, b=1, no updates, detour          0.6±1.1  0.4±1.1  0.2±0.4     0.0±0.0       0.0±0.0     2.0±2.0     50.9±4.9     91.5±8.6      96.4±4.2  195.6±14.8  195.5±15.0  6955.4±11207.8  1.7±0.1  55.6±11.5  0.4±0.6   3.7±5.0  2.2±0.5   0.0±0.0  0.4±0.7   64.3±32.2      0.2±0.1      0.0±0.0
+  kmedoids, b=1, planned updates, detour     0.6±1.1  0.4±1.1  0.2±0.4     0.0±0.0       0.0±0.0     2.0±2.0     50.9±4.9     91.5±8.6      96.4±4.2  195.6±14.8  195.5±15.0  6955.4±11207.8  1.7±0.1  55.6±11.5  0.4±0.6   3.7±5.0  2.2±0.5   0.0±0.0  0.4±0.7   64.3±32.2      0.2±0.1      0.0±0.0
+  kmedoids, b=1, planned + replaced, detour  0.7±0.9  0.2±0.5  0.5±0.9     0.0±0.0       0.0±0.0     0.8±1.6     51.2±3.2     91.1±5.1      95.8±4.2  196.1±15.9  195.0±17.1  8147.9±15032.8  1.7±0.0   56.6±8.5  0.3±0.3   3.9±5.1  2.3±0.5   0.0±0.0  0.1±0.2   59.5±24.9      0.4±0.4      0.0±0.0
+  kmedoids, b=2, no updates, wait            0.4±1.1  0.4±1.1  0.0±0.0     0.0±0.0       0.0±0.0     1.2±1.6     62.7±7.2     97.5±3.7      98.8±1.4  172.2±19.0  172.8±18.7     388.3±139.6  1.5±0.1   44.0±9.5  0.2±0.1   1.2±1.4  1.8±0.5   0.0±0.0  0.4±0.7   45.9±30.5      0.1±0.1      0.0±0.0
+  kmedoids, b=2, planned updates, wait       0.4±1.1  0.4±1.1  0.0±0.0     0.0±0.0       0.0±0.0     1.2±1.6     62.7±7.2     97.5±3.7      98.8±1.4  172.2±19.0  172.8±18.7     388.3±139.6  1.5±0.1   44.0±9.5  0.2±0.1   1.2±1.4  1.8±0.5   0.0±0.0  0.4±0.7   45.9±30.5      0.1±0.1      0.0±0.0
+  kmedoids, b=2, planned + replaced, wait    0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.2±0.6     65.0±9.1     99.4±1.1      99.8±0.6  169.7±10.7   169.3±9.7      386.3±47.9  1.4±0.1   44.2±4.9  0.3±0.5   0.2±0.6  1.8±0.3   0.0±0.0  0.1±0.2   27.7±35.5      0.1±0.2      0.0±0.0
+  kmedoids, b=2, no updates, detour          0.4±1.1  0.4±1.1  0.0±0.0     0.0±0.0       0.0±0.0     1.2±1.6     63.2±8.5     97.5±3.7      98.8±1.4  173.5±20.0  173.3±19.9     392.1±152.0  1.5±0.1   44.0±9.5  0.2±0.1   1.2±1.4  1.8±0.4   0.0±0.0  0.4±0.7   43.2±29.2      0.1±0.0      0.0±0.0
+  kmedoids, b=2, planned updates, detour     0.4±1.1  0.4±1.1  0.0±0.0     0.0±0.0       0.0±0.0     1.2±1.6     63.2±8.5     97.5±3.7      98.8±1.4  173.5±20.0  173.3±19.9     392.1±152.0  1.5±0.1   44.0±9.5  0.2±0.1   1.2±1.4  1.8±0.4   0.0±0.0  0.4±0.7   43.2±29.2      0.1±0.0      0.0±0.0
+  kmedoids, b=2, planned + replaced, detour  0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.2±0.6     64.9±8.2     99.4±1.1      99.8±0.6  170.3±11.4  169.8±10.5      388.0±52.3  1.4±0.1   44.2±5.0  0.3±0.5   0.2±0.6  1.8±0.3   0.0±0.0  0.1±0.2   27.7±35.5      0.1±0.2      0.0±0.0
+  stripes, b=1, no updates, wait             0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.2±0.5     68.4±9.3     98.1±2.5      98.8±2.2   175.9±9.3  176.4±10.5   1149.6±2194.0  1.4±0.1   39.0±3.5  0.2±0.2   1.4±2.7  1.6±0.3   0.0±0.0  0.0±0.0   78.7±32.9      0.2±0.3      0.0±0.0
+  stripes, b=1, planned updates, wait        0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.2±0.5     68.4±9.3     98.1±2.5      98.8±2.2   175.9±9.3  176.4±10.5   1149.6±2194.0  1.4±0.1   39.0±3.5  0.2±0.2   1.4±2.7  1.6±0.3   0.0±0.0  0.0±0.0   78.7±32.9      0.2±0.3      0.0±0.0
+  stripes, b=1, planned + replaced, wait     0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.0±0.0     73.4±4.8     99.5±1.3      99.5±1.3   172.0±6.1   172.2±6.1      286.7±27.8  1.4±0.1   37.2±2.5  0.0±0.0   0.5±1.3  1.5±0.1   0.0±0.0  0.0±0.0  99.9±349.2      0.1±0.2      0.0±0.0
+  stripes, b=1, no updates, detour           0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.2±0.5    69.8±10.1     98.1±2.5      98.8±2.2  175.4±11.1  175.5±11.3   1148.7±2195.2  1.4±0.1   39.0±3.5  0.2±0.2   1.4±2.7  1.7±0.2   0.0±0.0  0.0±0.0   83.0±21.3      0.2±0.3      0.0±0.0
+  stripes, b=1, planned updates, detour      0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.2±0.5    69.8±10.1     98.1±2.5      98.8±2.2  175.4±11.1  175.5±11.3   1148.7±2195.2  1.4±0.1   39.0±3.5  0.2±0.2   1.4±2.7  1.7±0.2   0.0±0.0  0.0±0.0   83.0±21.3      0.2±0.3      0.0±0.0
+  stripes, b=1, planned + replaced, detour   0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.0±0.0     73.2±4.9     99.5±1.3      99.5±1.3   171.8±5.8   171.8±5.7      286.7±27.8  1.4±0.1   37.2±2.5  0.0±0.0   0.5±1.3  1.5±0.1   0.0±0.0  0.0±0.0  99.9±349.2      0.1±0.2      0.0±0.0
+  stripes, b=2, no updates, wait             0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.0±0.0     78.4±1.6    100.0±0.0     100.0±0.0   165.0±3.4   165.2±3.4      273.4±17.2  1.3±0.1   35.9±0.9  0.2±0.2   0.0±0.0  1.4±0.1   0.0±0.0  0.0±0.0  47.1±250.9      0.1±0.1      0.0±0.0
+  stripes, b=2, planned updates, wait        0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.0±0.0     78.4±1.6    100.0±0.0     100.0±0.0   165.0±3.4   165.2±3.4      273.4±17.2  1.3±0.1   35.9±0.9  0.2±0.2   0.0±0.0  1.4±0.1   0.0±0.0  0.0±0.0  47.1±250.9      0.1±0.1      0.0±0.0
+  stripes, b=2, planned + replaced, wait     0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.0±0.0     80.3±4.1    100.0±0.0     100.0±0.0   164.0±4.8   164.3±5.0      257.8±18.2  1.3±0.1   35.3±1.7  0.1±0.2   0.0±0.0  1.4±0.1   0.0±0.0  0.0±0.0   43.7±18.9      0.1±0.1      0.2±0.6
+  stripes, b=2, no updates, detour           0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.0±0.0     77.9±2.7    100.0±0.0     100.0±0.0   166.1±4.0   166.6±3.5      271.9±12.0  1.4±0.0   35.9±0.9  0.2±0.2   0.0±0.0  1.5±0.1   0.0±0.0  0.0±0.0   63.5±58.7      0.3±0.5      0.0±0.0
+  stripes, b=2, planned updates, detour      0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.0±0.0     77.9±2.7    100.0±0.0     100.0±0.0   166.1±4.0   166.6±3.5      271.9±12.0  1.4±0.0   35.9±0.9  0.2±0.2   0.0±0.0  1.5±0.1   0.0±0.0  0.0±0.0   63.5±58.7      0.3±0.5      0.0±0.0
+  stripes, b=2, planned + replaced, detour   0.0±0.0  0.0±0.0  0.0±0.0     0.0±0.0       0.0±0.0     0.0±0.0     80.3±4.1    100.0±0.0     100.0±0.0   163.9±4.6   164.2±4.9      257.8±18.2  1.3±0.1   35.3±1.7  0.1±0.2   0.0±0.0  1.4±0.1   0.0±0.0  0.0±0.0   43.7±18.9      0.1±0.1      0.2±0.6
+
+  Differences: segment, hit: all, after the attack
+                                                                                                lost %  in 500 ms %   RTT common
+  kmedoids, b=1, planned updates, wait  minus  kmedoids, b=1, no updates, wait                 0.0±0.0      0.0±0.0      0.0±0.0
+  kmedoids, b=1, planned + replaced, wait  minus  kmedoids, b=1, no updates, wait              0.2±1.0    -0.2±11.4    -2.1±10.2
+  kmedoids, b=1, planned updates, detour  minus  kmedoids, b=1, no updates, detour             0.0±0.0      0.0±0.0      0.0±0.0
+  kmedoids, b=1, planned + replaced, detour  minus  kmedoids, b=1, no updates, detour          0.2±1.0    -0.4±11.0    -0.5±18.0
+  kmedoids, b=2, planned updates, wait  minus  kmedoids, b=2, no updates, wait                 0.0±0.0      0.0±0.0      0.0±0.0
+  kmedoids, b=2, planned + replaced, wait  minus  kmedoids, b=2, no updates, wait             -0.4±1.1      1.9±3.9    -3.5±21.8
+  kmedoids, b=2, planned updates, detour  minus  kmedoids, b=2, no updates, detour             0.0±0.0      0.0±0.0      0.0±0.0
+  kmedoids, b=2, planned + replaced, detour  minus  kmedoids, b=2, no updates, detour         -0.4±1.1      1.9±3.9    -3.5±22.2
+  stripes, b=1, planned updates, wait  minus  stripes, b=1, no updates, wait                   0.0±0.0      0.0±0.0      0.0±0.0
+  stripes, b=1, planned + replaced, wait  minus  stripes, b=1, no updates, wait                0.0±0.0      1.4±2.7    -4.3±10.5
+  stripes, b=1, planned updates, detour  minus  stripes, b=1, no updates, detour               0.0±0.0      0.0±0.0      0.0±0.0
+  stripes, b=1, planned + replaced, detour  minus  stripes, b=1, no updates, detour            0.0±0.0      1.4±2.7    -3.7±12.3
+  stripes, b=2, planned updates, wait  minus  stripes, b=2, no updates, wait                   0.0±0.0      0.0±0.0      0.0±0.0
+  stripes, b=2, planned + replaced, wait  minus  stripes, b=2, no updates, wait                0.0±0.0      0.0±0.0     -0.9±5.4
+  stripes, b=2, planned updates, detour  minus  stripes, b=2, no updates, detour               0.0±0.0      0.0±0.0      0.0±0.0
+  stripes, b=2, planned + replaced, detour  minus  stripes, b=2, no updates, detour            0.0±0.0      0.0±0.0     -2.4±5.3
+  stripes, b=1, no updates, wait  minus  kmedoids, b=1, no updates, wait                      -0.6±1.1     6.8±10.6  -19.4±13.6*
+  stripes, b=1, planned updates, wait  minus  kmedoids, b=1, planned updates, wait            -0.6±1.1     6.8±10.6  -19.4±13.6*
+  stripes, b=1, planned + replaced, wait  minus  kmedoids, b=1, planned + replaced, wait      -0.7±0.9     8.4±4.3*  -21.5±15.5*
+  stripes, b=1, no updates, detour  minus  kmedoids, b=1, no updates, detour                  -0.6±1.1     6.6±10.2  -20.0±16.6*
+  stripes, b=1, planned updates, detour  minus  kmedoids, b=1, planned updates, detour        -0.6±1.1     6.6±10.2  -20.0±16.6*
+  stripes, b=1, planned + replaced, detour  minus  kmedoids, b=1, planned + replaced, detour  -0.7±0.9     8.4±4.3*  -23.2±18.6*
+  stripes, b=2, no updates, wait  minus  kmedoids, b=2, no updates, wait                      -0.4±1.1      2.5±3.7    -7.6±21.2
+  stripes, b=2, planned updates, wait  minus  kmedoids, b=2, planned updates, wait            -0.4±1.1      2.5±3.7    -7.6±21.2
+  stripes, b=2, planned + replaced, wait  minus  kmedoids, b=2, planned + replaced, wait       0.0±0.0      0.6±1.1     -5.0±8.6
+  stripes, b=2, no updates, detour  minus  kmedoids, b=2, no updates, detour                  -0.4±1.1      2.5±3.7    -6.7±19.9
+  stripes, b=2, planned updates, detour  minus  kmedoids, b=2, planned updates, detour        -0.4±1.1      2.5±3.7    -6.7±19.9
+  stripes, b=2, planned + replaced, detour  minus  kmedoids, b=2, planned + replaced, detour   0.0±0.0      0.6±1.1     -5.6±9.8
+  kmedoids, b=1, no updates, detour  minus  kmedoids, b=1, no updates, wait                    0.0±0.0      0.2±0.6     -0.4±5.0
+  kmedoids, b=1, planned updates, detour  minus  kmedoids, b=1, planned updates, wait          0.0±0.0      0.2±0.6     -0.4±5.0
+  kmedoids, b=1, planned + replaced, detour  minus  kmedoids, b=1, planned + replaced, wait    0.0±0.0      0.0±0.0      1.3±4.6
+  kmedoids, b=2, no updates, detour  minus  kmedoids, b=2, no updates, wait                    0.0±0.0      0.0±0.0      0.5±5.8
+  kmedoids, b=2, planned updates, detour  minus  kmedoids, b=2, planned updates, wait          0.0±0.0      0.0±0.0      0.5±5.8
+  kmedoids, b=2, planned + replaced, detour  minus  kmedoids, b=2, planned + replaced, wait    0.0±0.0      0.0±0.0      0.6±3.0
+  stripes, b=1, no updates, detour  minus  stripes, b=1, no updates, wait                      0.0±0.0      0.0±0.0     -0.9±1.5
+  stripes, b=1, planned updates, detour  minus  stripes, b=1, planned updates, wait            0.0±0.0      0.0±0.0     -0.9±1.5
+  stripes, b=1, planned + replaced, detour  minus  stripes, b=1, planned + replaced, wait      0.0±0.0      0.0±0.0     -0.4±1.2
+  stripes, b=2, no updates, detour  minus  stripes, b=2, no updates, wait                      0.0±0.0      0.0±0.0      1.4±3.7
+  stripes, b=2, planned updates, detour  minus  stripes, b=2, planned updates, wait            0.0±0.0      0.0±0.0      1.4±3.7
+  stripes, b=2, planned + replaced, detour  minus  stripes, b=2, planned + replaced, wait      0.0±0.0      0.0±0.0     -0.1±0.2
